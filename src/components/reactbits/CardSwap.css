@@ -1,0 +1,105 @@
+.card-swap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+}
+
+.card-swap-sizer {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.card-swap-sizer > span {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--swap-ratio);
+  max-height: 100%;
+}
+
+.card-swap-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--swap-stage-w);
+  height: var(--swap-stage-h);
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.card-swap-slot {
+  position: absolute;
+  left: var(--swap-ox);
+  top: var(--swap-oy);
+  width: var(--swap-w);
+  height: var(--swap-h);
+  margin-left: calc(var(--swap-w) * -0.5);
+  margin-top: calc(var(--swap-h) * -0.5);
+  border-radius: var(--swap-radius);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.card-swap-shade {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--swap-radius);
+  background: var(--swap-shade);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card-swap-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--swap-radius);
+  background: var(--swap-tile);
+  border: 1px solid var(--swap-tile-edge);
+  box-shadow: var(--swap-shadow);
+  overflow: hidden;
+  color: var(--swap-ink);
+}
+
+.card-swap-card-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--swap-radius);
+  box-shadow: inset 0 1px 0 0 var(--swap-tile-highlight);
+  pointer-events: none;
+}
+
+.card-swap-item {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 12px;
+}
+
+.card-swap-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-swap-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--swap-badge);
+}
+
+.card-swap-title {
+  font-size: 13px;
+  font-weight: 600;
+}

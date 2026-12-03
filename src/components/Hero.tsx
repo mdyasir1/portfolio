@@ -3,10 +3,11 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { heroMetrics, profile, techMarquee } from '@/data/portfolio';
-import { ArrowRightIcon, ChevronRightIcon, DownloadIcon } from './Icons';
+import { ArrowRightIcon, DownloadIcon } from './Icons';
 import HeroAmbientSVG from './HeroAmbientSVG';
 import CountUp from './reactbits/CountUp';
 import Magnet from './reactbits/Magnet';
+import BlurText from './reactbits/BlurText';
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -14,9 +15,15 @@ export default function Hero() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
+        '.hero-line-reveal',
+        { yPercent: 110, opacity: 0, rotateZ: 1.2 },
+        { yPercent: 0, opacity: 1, rotateZ: 0, duration: 0.85, stagger: 0.12, ease: 'power4.out' }
+      );
+
+      gsap.fromTo(
         '.hero-stagger',
         { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.65, stagger: 0.08, ease: 'power3.out' }
+        { y: 0, opacity: 1, duration: 0.65, stagger: 0.08, delay: 0.15, ease: 'power3.out' }
       );
 
       gsap.to('.hero-blob-left', {
@@ -67,33 +74,29 @@ export default function Hero() {
       <HeroAmbientSVG />
 
       <div className="relative z-10 mx-auto max-w-5xl px-5 sm:px-6 lg:px-8 text-center">
-        <a
-          href="#experience"
-          className="hero-stagger inline-flex items-center gap-2.5 rounded-full border border-slate-200/90 bg-white/95 px-4 py-1.5 text-xs sm:text-[13px] font-medium text-slate-700 shadow-[0_2px_16px_-4px_rgba(15,23,42,0.08)] transition-colors hover:border-slate-300 mb-8"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-          </span>
-          <span>{profile.tagline}</span>
-          <span className="text-slate-300">·</span>
-          <span className="font-semibold text-rose-600">{profile.badgeHighlight}</span>
-          <ChevronRightIcon className="w-3.5 h-3.5 text-slate-400" />
-        </a>
-
         <h1
-          className="hero-stagger mx-auto max-w-4xl text-[2.5rem] sm:text-6xl lg:text-[4.4rem] font-light tracking-[-0.035em] leading-[1.08] text-slate-900"
+          className="mx-auto max-w-4xl text-[2.5rem] sm:text-6xl lg:text-[4.4rem] font-light tracking-[-0.035em] leading-[1.08] text-slate-900"
           style={{ fontFamily: 'var(--font-display)' }}
         >
-          Building Scalable Web Apps
-          <span className="block font-normal gradient-headline mt-1 pb-1">
-            &amp; Modern UI Systems.
+          <span className="block overflow-hidden pb-1">
+            <span className="hero-line-reveal block will-change-transform">
+              Building Scalable Web Apps
+            </span>
+          </span>
+          <span className="block overflow-hidden pb-1">
+            <span className="hero-line-reveal block font-normal gradient-headline mt-1 will-change-transform">
+              &amp; Modern UI Systems.
+            </span>
           </span>
         </h1>
 
-        <p className="hero-stagger mx-auto mt-6 max-w-2xl text-base sm:text-[17px] leading-relaxed text-slate-600">
+        <BlurText
+          triggerOnScroll={false}
+          delay={0.22}
+          className="mx-auto mt-6 max-w-2xl text-base sm:text-[17px] leading-relaxed text-slate-600"
+        >
           I&apos;m <strong className="font-semibold text-slate-900">{profile.name}</strong>, a Software Developer with 3.6+ years of experience building React.js, Next.js, and TypeScript applications, enterprise SaaS portals, and API tools.
-        </p>
+        </BlurText>
 
         <div className="hero-stagger mt-9 flex flex-wrap items-center justify-center gap-3.5">
           <Magnet padding={28} magnetStrength={4}>

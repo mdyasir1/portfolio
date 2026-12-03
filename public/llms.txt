@@ -38,4 +38,4 @@
 - **Frontend & UI Architecture:** JavaScript (ES6+), TypeScript, HTML5, CSS3, React.js, Next.js (SSR/SSG), React Router, Redux, TanStack Query, Tailwind CSS, Bootstrap, Material UI (MUI), Ant Design, shadcn/ui, SCSS/SASS, State Management, Component-Based Development, Drag and Drop Development
 - **Animation & Visualization:** GSAP, Framer Motion, React Bits, Recharts
 - **SEO, AEO & Globalisation:** Internationalization (i18n), next-intl, Answer Engine Optimization (AEO), JSON-LD Structured Data, Technical SEO, Web Accessibility, Performance Optimization
-- **Backend, APIs & Dev Tooling:** Node.js, Express.js, Python, REST API Integration, Axios, Nodemailer, MySQL, Prisma, Postman, API Testing, React PDF, PDFKit, Zoho Bookings, Docker, Git, GitHub, VS Code, Figma, Vercel, Netlify, ESLint, Prettier, Husky
+- **Backend, APIs & Dev Tooling:** Node.js, Express.js, Python, REST APIs, Nodemailer, MongoDB, MySQL, Prisma, Postman, Docker, Git, GitHub, Figma, Vercel, Netlify, ESLint

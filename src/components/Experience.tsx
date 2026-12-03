@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { achievements, education, experiences } from '@/data/portfolio';
 import { CheckIcon, GraduationCapIcon, MapPinIcon } from './Icons';
 import SplitText from './reactbits/SplitText';
+import BlurText from './reactbits/BlurText';
 import SpotlightCard from './reactbits/SpotlightCard';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -13,6 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function Experience() {
   const sectionRef = useRef<HTMLElement>(null);
   const lineRef = useRef<SVGLineElement>(null);
+  const runnerRef = useRef<SVGCircleElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -29,6 +31,23 @@ export default function Experience() {
             scrub: 0.6,
           },
         });
+      }
+
+      if (runnerRef.current) {
+        gsap.fromTo(
+          runnerRef.current,
+          { attr: { cy: 0 } },
+          {
+            attr: { cy: 1000 },
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.exp-timeline-wrapper',
+              start: 'top 75%',
+              end: 'bottom 80%',
+              scrub: 0.6,
+            },
+          }
+        );
       }
 
       gsap.fromTo(
@@ -71,9 +90,9 @@ export default function Experience() {
             className="text-3xl sm:text-4xl lg:text-[2.75rem] font-light tracking-[-0.03em] text-slate-900"
             as="h2"
           />
-          <p className="mt-3 max-w-xl mx-auto text-sm sm:text-base text-slate-600">
+          <BlurText delay={0.1} className="mt-3 max-w-xl mx-auto text-sm sm:text-base text-slate-600">
             Progression from frontend internship foundations to enterprise SaaS platforms and freelance developer tooling.
-          </p>
+          </BlurText>
         </div>
 
         <div className="exp-timeline-wrapper relative pl-7 sm:pl-10">
@@ -101,6 +120,15 @@ export default function Experience() {
               stroke="url(#timelineGrad)"
               strokeWidth="2.5"
               strokeLinecap="round"
+            />
+            <circle
+              ref={runnerRef}
+              cx="2"
+              cy="0"
+              r="4.5"
+              fill="#E11D48"
+              stroke="#FFF"
+              strokeWidth="1.5"
             />
           </svg>
 

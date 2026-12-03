@@ -14,6 +14,7 @@ import {
 } from './Icons';
 import Magnet from './reactbits/Magnet';
 import SplitText from './reactbits/SplitText';
+import BlurText from './reactbits/BlurText';
 import SpotlightCard from './reactbits/SpotlightCard';
 
 const contactChannels = [
@@ -111,9 +112,9 @@ export default function Contact() {
             className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-[-0.03em] text-slate-900"
             as="h2"
           />
-          <p className="mt-3 max-w-xl mx-auto text-sm sm:text-base text-slate-600">
+          <BlurText delay={0.1} className="mt-3 max-w-xl mx-auto text-sm sm:text-base text-slate-600">
             Available for full-time software engineering roles, contract work, and frontend consulting.
-          </p>
+          </BlurText>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] items-start">
@@ -257,7 +258,7 @@ export default function Contact() {
             <div className="flex items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-white/75 px-4 py-3.5 text-xs text-slate-600">
               <MapPinIcon className="w-4 h-4 text-rose-500 shrink-0" />
               <span>
-                Based in <strong className="text-slate-800">{profile.location}</strong> · Open to roles across Hyderabad, Vijayawada, Guntur, Bangalore, and remote teams.
+                Based in <strong className="text-slate-800">{profile.location}</strong> · Available for remote and on-site roles.
               </span>
             </div>
           </div>

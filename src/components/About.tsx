@@ -5,6 +5,7 @@ import Image from 'next/image';
 import gsap from 'gsap';
 import { profile } from '@/data/portfolio';
 import SplitText from './reactbits/SplitText';
+import BlurText from './reactbits/BlurText';
 
 export default function About() {
   const visualRef = useRef<HTMLDivElement>(null);
@@ -119,14 +120,14 @@ export default function About() {
             </div>
 
             <div className="space-y-4 text-sm sm:text-base leading-relaxed text-slate-600">
-              <p>
+              <BlurText delay={0.05}>
                 I&apos;m <strong className="font-semibold text-slate-900">{profile.name}</strong>, a
                 Software Developer from Andhra Pradesh ({profile.location}) with{' '}
                 <strong className="font-semibold text-slate-900">3.6+ years</strong> of experience
                 building and maintaining web applications using React.js, Next.js, TypeScript,
                 JavaScript, Node.js, and modern UI engineering tools.
-              </p>
-              <p>
+              </BlurText>
+              <BlurText delay={0.14}>
                 After earning my B.Tech at{' '}
                 <span className="font-medium text-slate-800">RGUKT Nuzvid (2024)</span>, I
                 progressed from a Frontend Intern at{' '}
@@ -136,13 +137,13 @@ export default function About() {
                 platforms (<span className="font-medium text-rose-600">Areeva</span> and{' '}
                 <span className="font-medium text-violet-600">Areeva CWM</span>), alongside freelance
                 frontend work on <span className="font-medium text-sky-600">KERO</span>.
-              </p>
-              <p>
+              </BlurText>
+              <BlurText delay={0.22}>
                 Across frontend architecture, UI engineering, API integration and testing, and
                 backend integrations with Node.js, Express, Prisma, MySQL, and Nodemailer, I focus
                 on maintainable code, multilingual interfaces (<code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">next-intl</code>),
-                and structured data (<code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">JSON-LD</code> for SEO and AEO). I collaborate with teams across Vijayawada, Guntur, Machilipatnam, Nuzvid, Hyderabad, Telangana, Andhra Pradesh, Bangalore, and remote roles worldwide.
-              </p>
+                and structured data (<code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">JSON-LD</code> for SEO and AEO).
+              </BlurText>
             </div>
 
             <div className="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200/80">
