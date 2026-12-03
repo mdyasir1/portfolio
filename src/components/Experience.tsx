@@ -1,83 +1,52 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { achievements, education, experiences } from '@/data/portfolio';
+import { CheckIcon, GraduationCapIcon, MapPinIcon } from './Icons';
+import SplitText from './reactbits/SplitText';
+import SpotlightCard from './reactbits/SpotlightCard';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const experiences = [
-  {
-    period: 'Dec 2025 to Present',
-    company: 'Valueleaf Pvt Ltd',
-    location: 'Hyderabad (WFH)',
-    role: 'Software Developer',
-    description:
-      'At Valueleaf, I work on Areeva AI, a recruitment platform that uses AI to interview and screen candidates. My focus is on the frontend: building dashboard UIs, the interview interface, and connecting everything to the backend APIs. The system handles job postings, applications, screening, and onboarding, with human oversight at every stage.',
-    tags: ['React.js', 'Next.js', 'Tailwind CSS', 'TypeScript', 'API Integration', 'Dashboard UI'],
-  },
-  {
-    period: 'Oct 2023 to Nov 2025',
-    company: 'Trangla Innovations',
-    location: 'Hyderabad',
-    role: 'Junior Software Developer',
-    description:
-      'At Trangla, I worked across a range of products: dashboards, e-commerce sites, and landing pages. I spent a lot of time with React, wired up REST APIs, managed state with Redux, and learned what it takes to ship features on a real team timeline.',
-    tags: ['React.js', 'JavaScript', 'CSS/SCSS', 'REST APIs', 'Redux', 'Git'],
-  },
-  {
-    period: '2020 to 2024',
-    company: 'RGUKT Nuzvid',
-    location: 'Nuzvid',
-    role: 'B.Tech in Electrical & Electronics Engineering',
-    description:
-      'I studied Electrical & Electronics Engineering at RGUKT Nuzvid, but I spent most of my free time teaching myself to code. By graduation, I knew I wanted to build software for a living.',
-    tags: ['Engineering', 'Problem Solving', 'Self-Learning'],
-  },
-];
-
 export default function Experience() {
   const sectionRef = useRef<HTMLElement>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const lineRef = useRef<SVGLineElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(headingRef.current,
-        { opacity: 0, y: 40 },
-        {
-          opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
-          scrollTrigger: { trigger: headingRef.current, start: 'top 85%' },
-        }
-      );
+      if (lineRef.current) {
+        const length = 1000;
+        gsap.set(lineRef.current, { strokeDasharray: length, strokeDashoffset: length });
+        gsap.to(lineRef.current, {
+          strokeDashoffset: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.exp-timeline-wrapper',
+            start: 'top 75%',
+            end: 'bottom 80%',
+            scrub: 0.6,
+          },
+        });
+      }
 
-      // Animate the timeline line
       gsap.fromTo(
-        timelineRef.current,
-        { scaleY: 0 },
+        '.exp-card',
+        { y: 24, opacity: 0 },
         {
-          scaleY: 1,
-          duration: 1.5,
-          ease: 'power2.out',
-          transformOrigin: 'top center',
-          scrollTrigger: { trigger: timelineRef.current, start: 'top 80%' },
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.exp-timeline-wrapper',
+            start: 'top 80%',
+            once: true,
+          },
         }
       );
-
-      // Animate each card
-      cardsRef.current.forEach((card, i) => {
-        if (!card) return;
-        gsap.fromTo(card,
-          { opacity: 0, x: -30, scale: 0.95 },
-          {
-            opacity: 1, x: 0, scale: 1, duration: 0.7, delay: i * 0.15,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: card, start: 'top 85%' },
-          }
-        );
-      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -85,130 +54,192 @@ export default function Experience() {
 
   return (
     <section
-      ref={sectionRef}
       id="experience"
-      className="relative overflow-hidden py-20 sm:py-24"
-      style={{ borderTop: '1px solid rgba(212, 175, 55, 0.08)' }}
+      ref={sectionRef}
+      className="relative py-20 sm:py-24 border-t border-slate-200/70 bg-white/50"
     >
-      <div
-        className="absolute inset-x-0 top-0 h-48 pointer-events-none"
-        style={{ background: 'radial-gradient(circle at top, rgba(212, 175, 55, 0.03), transparent 40%)' }}
-      />
-
-      <div className="relative mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-12 sm:mb-14 text-center"
-        >
-          <p
-            className="text-xs tracking-[0.35em] uppercase mb-4"
-            style={{ fontFamily: 'var(--font-jetbrains)', color: 'var(--accent)' }}
+      <div className="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
+        <div className="mb-14 text-center">
+          <span
+            className="inline-flex items-center gap-2 rounded-full border border-violet-200/80 bg-violet-50/80 px-3.5 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-violet-700 mb-4"
+            style={{ fontFamily: 'var(--font-mono)' }}
           >
-            Career
-          </p>
-          <h2
-            ref={headingRef}
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-white"
-            style={{ fontFamily: 'var(--font-heading)', opacity: 0 }}
-          >
-            Work Experience
-          </h2>
-        </motion.div>
-
-        <div className="relative">
-          {/* Timeline line */}
-          <div
-            ref={timelineRef}
-            className="absolute left-[7px] sm:left-[8px] top-0 bottom-0 w-[2px]"
-            style={{
-              background: 'linear-gradient(to bottom, var(--accent), var(--accent3), rgba(212, 175, 55, 0.1))',
-              transformOrigin: 'top center',
-            }}
+            Career History · 3.6+ Years
+          </span>
+          <SplitText
+            text="Work Experience"
+            className="text-3xl sm:text-4xl lg:text-[2.75rem] font-light tracking-[-0.03em] text-slate-900"
+            as="h2"
           />
+          <p className="mt-3 max-w-xl mx-auto text-sm sm:text-base text-slate-600">
+            Progression from frontend internship foundations to enterprise SaaS platforms and freelance developer tooling.
+          </p>
+        </div>
 
-          <div className="space-y-10">
-            {experiences.map((exp, index) => (
-              <div
-                key={index}
-                ref={(el) => { cardsRef.current[index] = el; }}
-                className="relative flex items-start gap-4 sm:gap-6"
-                style={{ opacity: 0 }}
-              >
-                {/* Timeline dot */}
-                <div className="relative z-10 mt-1.5 flex-shrink-0">
-                  <div
-                    className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border-[3px]"
-                    style={{
-                      borderColor: 'var(--accent)',
-                      background: 'var(--bg)',
-                      boxShadow: '0 0 12px rgba(212, 175, 55, 0.3)',
-                    }}
-                  />
-                </div>
+        <div className="exp-timeline-wrapper relative pl-7 sm:pl-10">
+          <svg
+            aria-hidden="true"
+            className="pointer-events-none absolute left-2.5 sm:left-3.5 top-2 bottom-2 h-[calc(100%-16px)] w-2 overflow-visible"
+            preserveAspectRatio="none"
+            viewBox="0 0 4 1000"
+          >
+            <defs>
+              <linearGradient id="timelineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#E11D48" />
+                <stop offset="40%" stopColor="#7C3AED" />
+                <stop offset="75%" stopColor="#0EA5E9" />
+                <stop offset="100%" stopColor="#10B981" />
+              </linearGradient>
+            </defs>
+            <line x1="2" y1="0" x2="2" y2="1000" stroke="rgba(15,23,42,0.08)" strokeWidth="2" />
+            <line
+              ref={lineRef}
+              x1="2"
+              y1="0"
+              x2="2"
+              y2="1000"
+              stroke="url(#timelineGrad)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+          </svg>
 
-                {/* Content card */}
-                  <div
-                    className="flex-1 rounded-2xl p-4 sm:p-6 backdrop-blur-sm transition-all duration-300 card-hover"
-                  style={{
-                    border: '1px solid rgba(212, 175, 55, 0.1)',
-                    background: 'rgba(17, 17, 17, 0.6)',
-                  }}
+          <div className="space-y-7">
+            {experiences.map((exp) => (
+              <div key={exp.id} className="exp-card relative">
+                <span
+                  className="absolute -left-[25px] sm:-left-[33px] top-7 flex h-4 w-4 items-center justify-center rounded-full border-2 border-white shadow-sm"
+                  style={{ backgroundColor: exp.accentColor }}
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-                    <span
-                      className="text-xs tracking-[0.15em] uppercase"
-                      style={{ fontFamily: 'var(--font-jetbrains)', color: 'var(--muted)' }}
-                    >
-                      {exp.period}
-                    </span>
-                    <span
-                      className="text-xs tracking-[0.1em]"
-                      style={{ fontFamily: 'var(--font-jetbrains)', color: 'var(--accent)' }}
-                    >
-                      {exp.location}
-                    </span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                </span>
+
+                <SpotlightCard spotlightColor={`${exp.accentColor}16`} className="p-6 sm:p-7">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <h3
+                          className="text-xl font-semibold tracking-tight text-slate-900"
+                          style={{ fontFamily: 'var(--font-display)' }}
+                        >
+                          {exp.role}
+                        </h3>
+                        <span
+                          className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
+                          style={{
+                            fontFamily: 'var(--font-mono)',
+                            backgroundColor: `${exp.accentColor}12`,
+                            color: exp.accentColor,
+                          }}
+                        >
+                          {exp.type}
+                        </span>
+                      </div>
+                      <p
+                        className="mt-1 text-sm font-semibold"
+                        style={{ color: exp.accentColor }}
+                      >
+                        {exp.company}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-col sm:items-end gap-1 text-xs text-slate-500">
+                      <span
+                        className="inline-flex items-center rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1 font-medium text-slate-700"
+                        style={{ fontFamily: 'var(--font-mono)' }}
+                      >
+                        {exp.period}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-slate-500">
+                        <MapPinIcon className="w-3.5 h-3.5 text-slate-400" />
+                        {exp.location}
+                      </span>
+                    </div>
                   </div>
 
-                  <h3
-                    className="text-xl font-semibold text-white"
-                    style={{ fontFamily: 'var(--font-heading)' }}
-                  >
-                    {exp.role}
-                  </h3>
-                  <p
-                    className="text-sm tracking-[0.1em] mb-3"
-                    style={{ fontFamily: 'var(--font-jetbrains)', color: 'var(--accent)' }}
-                  >
-                    {exp.company}
+                  <p className="text-sm leading-relaxed text-slate-600 mb-4">
+                    {exp.summary}
                   </p>
 
-                  <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--muted)' }}>
-                    {exp.description}
-                  </p>
+                  <ul className="space-y-2 mb-5">
+                    {exp.highlights.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                        <span
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                          style={{ backgroundColor: exp.accentColor }}
+                        />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                  <div className="flex flex-wrap gap-2">
-                    {exp.tags.map((tag) => (
+                  <div className="flex flex-wrap gap-1.5 pt-4 border-t border-slate-100">
+                    {exp.stack.map((tech) => (
                       <span
-                        key={tag}
-                        className="px-2.5 py-1 text-[10px] tracking-[0.08em] rounded-full uppercase"
-                        style={{
-                          fontFamily: 'var(--font-jetbrains)',
-                          border: '1px solid rgba(212, 175, 55, 0.1)',
-                          background: 'rgba(212, 175, 55, 0.03)',
-                          color: 'var(--muted)',
-                        }}
+                        key={tech}
+                        className="rounded-lg border border-slate-200/80 bg-slate-50/90 px-2.5 py-1 text-[11px] font-medium text-slate-700"
+                        style={{ fontFamily: 'var(--font-mono)' }}
                       >
-                        {tag}
+                        {tech}
                       </span>
                     ))}
                   </div>
-                </div>
+                </SpotlightCard>
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <SpotlightCard spotlightColor="rgba(14, 165, 233, 0.14)" className="p-6">
+            <div className="flex items-center gap-2.5 text-sky-600 mb-3">
+              <GraduationCapIcon className="w-5 h-5" />
+              <span
+                className="text-[11px] font-semibold uppercase tracking-[0.14em]"
+                style={{ fontFamily: 'var(--font-mono)' }}
+              >
+                Education
+              </span>
+            </div>
+            <h3
+              className="text-lg font-semibold text-slate-900"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              {education.degree}
+            </h3>
+            <p className="mt-1 text-sm font-medium text-slate-700">
+              {education.institution}
+            </p>
+            <div
+              className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500"
+              style={{ fontFamily: 'var(--font-mono)' }}
+            >
+              <span>{education.location}</span>
+              <span className="rounded-md bg-sky-50 px-2.5 py-0.5 font-semibold text-sky-700">
+                {education.period}
+              </span>
+            </div>
+          </SpotlightCard>
+
+          <SpotlightCard spotlightColor="rgba(16, 185, 129, 0.14)" className="p-6">
+            <div className="flex items-center gap-2.5 text-emerald-600 mb-3">
+              <CheckIcon className="w-5 h-5" />
+              <span
+                className="text-[11px] font-semibold uppercase tracking-[0.14em]"
+                style={{ fontFamily: 'var(--font-mono)' }}
+              >
+                Key Highlights
+              </span>
+            </div>
+            <ul className="space-y-2.5">
+              {achievements.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </SpotlightCard>
         </div>
       </div>
     </section>

@@ -1,54 +1,76 @@
 'use client';
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { profile } from '@/data/portfolio';
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  CopyIcon,
+  GitHubIcon,
+  LinkedInIcon,
+  MailIcon,
+  MapPinIcon,
+  PhoneIcon,
+} from './Icons';
+import Magnet from './reactbits/Magnet';
+import SplitText from './reactbits/SplitText';
+import SpotlightCard from './reactbits/SpotlightCard';
 
-const socialLinks = [
+const contactChannels = [
+  {
+    label: 'Email',
+    value: profile.email,
+    href: `mailto:${profile.email}`,
+    icon: MailIcon,
+    accent: '#E11D48',
+    copyValue: profile.email,
+  },
+  {
+    label: 'Phone',
+    value: profile.phone,
+    href: `tel:${profile.phone.replace(/\s+/g, '')}`,
+    icon: PhoneIcon,
+    accent: '#10B981',
+    copyValue: profile.phone,
+  },
   {
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/mdyasirarafath/',
-    emoji: '💼',
-    desc: 'Connect professionally',
+    value: 'linkedin.com/in/mdyasirarafath',
+    href: profile.linkedin,
+    icon: LinkedInIcon,
+    accent: '#0EA5E9',
+    copyValue: profile.linkedin,
   },
   {
     label: 'GitHub',
-    href: 'https://github.com/mdyasir1',
-    emoji: '📦',
-    desc: 'View open source work',
-  },
-  {
-    label: 'Email',
-    href: 'mailto:mdyasir4145@gmail.com',
-    emoji: '✉️',
-    desc: 'mdyasir4145@gmail.com',
-    copyValue: 'mdyasir4145@gmail.com',
+    value: 'github.com/mdyasir1',
+    href: profile.github,
+    icon: GitHubIcon,
+    accent: '#7C3AED',
+    copyValue: profile.github,
   },
 ];
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitMessage, setSubmitMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
-  const [copied, setCopied] = useState<string | null>(null);
+  const [status, setStatus] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [copiedLabel, setCopiedLabel] = useState<string | null>(null);
 
   const handleCopy = async (label: string, value: string) => {
     try {
       await navigator.clipboard.writeText(value);
-      setCopied(label);
-      setTimeout(() => setCopied(null), 2000);
+      setCopiedLabel(label);
+      setTimeout(() => setCopiedLabel(null), 2000);
     } catch {
-      // fallback
+      // Clipboard fallback ignored
     }
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setSubmitMessage(null);
+    setStatus(null);
 
     try {
       const res = await fetch('/api/contact', {
@@ -56,237 +78,189 @@ export default function Contact() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
-
       const data = await res.json();
 
       if (res.ok && data.success) {
-        setSubmitMessage({ type: 'success', text: 'Message sent successfully! You will receive a confirmation email shortly.' });
+        setStatus({
+          type: 'success',
+          text: 'Message sent! A confirmation email has been sent to your inbox.',
+        });
         setFormData({ name: '', email: '', message: '' });
       } else {
-        setSubmitMessage({ type: 'error', text: data.error || 'Failed to send. Please try again.' });
+        setStatus({ type: 'error', text: data.error || 'Could not send message. Please try again.' });
       }
     } catch {
-      setSubmitMessage({ type: 'error', text: 'Network error. Please check your connection.' });
+      setStatus({ type: 'error', text: 'Network error. Please email mdyasir4145@gmail.com directly.' });
     }
 
     setIsSubmitting(false);
   };
 
   return (
-    <section
-      id="contact"
-      className="relative overflow-hidden py-20 sm:py-24"
-      style={{ borderTop: '1px solid rgba(212, 175, 55, 0.08)' }}
-    >
-      <div
-        className="absolute inset-x-0 top-0 h-48 pointer-events-none"
-        style={{ background: 'radial-gradient(circle at top, rgba(212, 175, 55, 0.04), transparent 40%)' }}
-      />
-
-      <div className="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-10 sm:mb-14"
-        >
-          <p
-            className="text-xs tracking-[0.35em] uppercase mb-4"
-            style={{ fontFamily: 'var(--font-jetbrains)', color: 'var(--accent)' }}
+    <section id="contact" className="relative py-20 sm:py-24 border-t border-slate-200/70">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+        <div className="text-center mb-12 sm:mb-14">
+          <span
+            className="inline-flex items-center gap-2 rounded-full border border-rose-200/80 bg-rose-50/80 px-3.5 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-rose-600 mb-4"
+            style={{ fontFamily: 'var(--font-mono)' }}
           >
-            Get In Touch
+            Contact
+          </span>
+          <SplitText
+            text="Let’s Work Together"
+            className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-[-0.03em] text-slate-900"
+            as="h2"
+          />
+          <p className="mt-3 max-w-xl mx-auto text-sm sm:text-base text-slate-600">
+            Available for full-time software engineering roles, contract work, and frontend consulting.
           </p>
-          <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.04em] leading-[1.15] mb-4 sm:mb-6"
-            style={{ fontFamily: 'var(--font-heading)' }}
-          >
-            Working on something?{' '}
-            <span className="name-gradient">
-              I&apos;d love to help.
-            </span>
-          </h2>
-          <p className="text-sm sm:text-base leading-relaxed max-w-xl mx-auto px-2" style={{ color: 'var(--muted)' }}>
-            Whether it&apos;s a project, a collaboration, or just a quick question, drop me a line. I typically respond within a day.
-          </p>
-        </motion.div>
+        </div>
 
-        <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-start">
-          {/* Form */}
-          <motion.form
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            onSubmit={handleSubmit}
-            className="rounded-2xl p-5 sm:p-8 backdrop-blur-sm"
-            style={{
-              border: '1px solid rgba(212, 175, 55, 0.1)',
-              background: 'rgba(17, 17, 17, 0.6)',
-            }}
-          >
-            <div className="grid gap-5 sm:gap-6 sm:grid-cols-2 mb-6">
-              <label className="space-y-2.5" style={{ color: 'var(--muted)' }}>
-                <span className="font-medium text-xs tracking-[0.1em] uppercase block" style={{ color: 'var(--text)' }}>Name</span>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  placeholder="Your name"
-                  className="w-full rounded-xl px-4 py-3.5 text-base outline-none transition-all duration-300"
-                  style={{
-                    border: '1px solid rgba(212, 175, 55, 0.12)',
-                    background: 'rgba(10, 10, 10, 0.6)',
-                    color: 'var(--text)',
-                  }}
-                  onFocus={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--accent)';
-                    e.currentTarget.style.boxShadow = '0 0 0 3px rgba(212, 175, 55, 0.1)';
-                  }}
-                  onBlur={(e) => {
-                    e.currentTarget.style.borderColor = 'rgba(212, 175, 55, 0.12)';
-                    e.currentTarget.style.boxShadow = 'none';
-                  }}
-                />
-              </label>
-              <label className="space-y-2.5" style={{ color: 'var(--muted)' }}>
-                <span className="font-medium text-xs tracking-[0.1em] uppercase block" style={{ color: 'var(--text)' }}>Email</span>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  placeholder="your@email.com"
-                  className="w-full rounded-xl px-4 py-3.5 text-base outline-none transition-all duration-300"
-                  style={{
-                    border: '1px solid rgba(212, 175, 55, 0.12)',
-                    background: 'rgba(10, 10, 10, 0.6)',
-                    color: 'var(--text)',
-                  }}
-                  onFocus={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--accent)';
-                    e.currentTarget.style.boxShadow = '0 0 0 3px rgba(212, 175, 55, 0.1)';
-                  }}
-                  onBlur={(e) => {
-                    e.currentTarget.style.borderColor = 'rgba(212, 175, 55, 0.12)';
-                    e.currentTarget.style.boxShadow = 'none';
-                  }}
-                />
-              </label>
-            </div>
-            <label className="space-y-2.5 block" style={{ color: 'var(--muted)' }}>
-              <span className="font-medium text-xs tracking-[0.1em] uppercase block" style={{ color: 'var(--text)' }}>Message</span>
-              <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                required
-                rows={5}
-                placeholder="Tell me about your project..."
-                className="w-full rounded-xl px-4 py-3.5 text-base outline-none transition-all duration-300 resize-none"
-                style={{
-                  border: '1px solid rgba(212, 175, 55, 0.12)',
-                  background: 'rgba(10, 10, 10, 0.6)',
-                  color: 'var(--text)',
-                }}
-                onFocus={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--accent)';
-                  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(212, 175, 55, 0.1)';
-                }}
-                onBlur={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(212, 175, 55, 0.12)';
-                  e.currentTarget.style.boxShadow = 'none';
-                }}
-              />
-            </label>
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="mt-6 w-full rounded-xl px-6 py-4 text-base font-semibold text-black transition-all duration-300 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
-              style={{
-                background: 'linear-gradient(135deg, var(--accent), var(--accent3))',
-                boxShadow: '0 0 30px rgba(212, 175, 55, 0.15)',
-                minHeight: '52px',
-              }}
-            >
-              {isSubmitting ? 'Sending...' : 'Send Message →'}
-            </button>
-            {submitMessage && (
-              <p
-                className="mt-4 text-sm text-center"
-                style={{ color: submitMessage.type === 'success' ? '#22c55e' : '#ef4444' }}
-              >
-                {submitMessage.text}
-              </p>
-            )}
-          </motion.form>
+        <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] items-start">
+          <SpotlightCard spotlightColor="rgba(225, 29, 72, 0.08)" className="p-6 sm:p-8">
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <label className="block space-y-2">
+                  <span
+                    className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-600"
+                    style={{ fontFamily: 'var(--font-mono)' }}
+                  >
+                    Name
+                  </span>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    placeholder="Your name"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-sm text-slate-900 outline-none transition-all focus:border-rose-500 focus:bg-white focus:ring-4 focus:ring-rose-500/10"
+                  />
+                </label>
 
-          {/* Social Links Sidebar */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="space-y-3 sm:space-y-4"
-          >
-            <p
-              className="text-xs tracking-[0.35em] uppercase mb-5 sm:mb-6"
-              style={{ fontFamily: 'var(--font-jetbrains)', color: 'var(--accent)' }}
-            >
-              Connect with me
-            </p>
-            {socialLinks.map((link) => (
-              <div
-                key={link.label}
-                className="group flex items-center gap-3 sm:gap-4 rounded-2xl p-4 sm:p-5 backdrop-blur-sm transition-all duration-300"
-                style={{
-                  border: '1px solid rgba(212, 175, 55, 0.1)',
-                  background: 'rgba(17, 17, 17, 0.6)',
-                }}
-              >
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0"
-                >
-                  <span className="text-xl sm:text-2xl shrink-0">{link.emoji}</span>
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-white" style={{ fontFamily: 'var(--font-heading)' }}>
-                      {link.label}
-                    </p>
-                    <p className="text-[11px] tracking-[0.05em] truncate" style={{ color: 'var(--muted)' }}>
-                      {link.desc}
-                    </p>
-                  </div>
-                </a>
-                <button
-                  onClick={() => handleCopy(link.label, link.copyValue || link.href)}
-                  className="shrink-0 rounded-lg p-2.5 transition-all duration-200"
-                  style={{
-                    border: '1px solid rgba(212, 175, 55, 0.12)',
-                    background: 'rgba(212, 175, 55, 0.05)',
-                    color: 'var(--accent)',
-                  }}
-                  aria-label={`Copy ${link.label}`}
-                  title={copied === link.label ? 'Copied!' : 'Copy to clipboard'}
-                >
-                  {copied === link.label ? (
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                  ) : (
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                  )}
-                </button>
+                <label className="block space-y-2">
+                  <span
+                    className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-600"
+                    style={{ fontFamily: 'var(--font-mono)' }}
+                  >
+                    Email
+                  </span>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    placeholder="you@company.com"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-sm text-slate-900 outline-none transition-all focus:border-rose-500 focus:bg-white focus:ring-4 focus:ring-rose-500/10"
+                  />
+                </label>
               </div>
-            ))}
-          </motion.div>
+
+              <label className="block space-y-2">
+                <span
+                  className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-600"
+                  style={{ fontFamily: 'var(--font-mono)' }}
+                >
+                  Message
+                </span>
+                <textarea
+                  name="message"
+                  required
+                  rows={5}
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  placeholder="Share details about the role, project, or timeline..."
+                  className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-sm text-slate-900 outline-none transition-all focus:border-rose-500 focus:bg-white focus:ring-4 focus:ring-rose-500/10"
+                />
+              </label>
+
+              <Magnet className="w-full" padding={18} magnetStrength={7}>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-rose-600 to-red-500 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_28px_-8px_rgba(225,29,72,0.5)] transition-all hover:brightness-105 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+                >
+                  {isSubmitting ? 'Sending...' : 'Send Message'}
+                  <ArrowRightIcon className="w-4 h-4" />
+                </button>
+              </Magnet>
+
+              {status && (
+                <p
+                  className={`rounded-xl px-4 py-3 text-xs sm:text-sm font-medium ${
+                    status.type === 'success'
+                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      : 'bg-rose-50 text-rose-700 border border-rose-200'
+                  }`}
+                >
+                  {status.text}
+                </p>
+              )}
+            </form>
+          </SpotlightCard>
+
+          <div className="space-y-3.5">
+            {contactChannels.map((channel) => {
+              const Icon = channel.icon;
+              const isCopied = copiedLabel === channel.label;
+              return (
+                <SpotlightCard
+                  key={channel.label}
+                  spotlightColor={`${channel.accent}1A`}
+                  className="p-4 sm:p-5"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <a
+                      href={channel.href}
+                      target={channel.href.startsWith('http') ? '_blank' : undefined}
+                      rel={channel.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      className="flex items-center gap-3.5 min-w-0 flex-1 group"
+                    >
+                      <div
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-slate-200/70"
+                        style={{ backgroundColor: `${channel.accent}12`, color: channel.accent }}
+                      >
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <p
+                          className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400"
+                          style={{ fontFamily: 'var(--font-mono)' }}
+                        >
+                          {channel.label}
+                        </p>
+                        <p className="truncate text-sm font-semibold text-slate-900 group-hover:text-rose-600 transition-colors">
+                          {channel.value}
+                        </p>
+                      </div>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(channel.label, channel.copyValue)}
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition-colors hover:border-slate-300 hover:bg-white hover:text-slate-900 cursor-pointer"
+                      aria-label={`Copy ${channel.label}`}
+                      title={isCopied ? 'Copied!' : `Copy ${channel.label}`}
+                    >
+                      {isCopied ? (
+                        <CheckIcon className="w-4 h-4 text-emerald-600" />
+                      ) : (
+                        <CopyIcon className="w-4 h-4" />
+                      )}
+                    </button>
+                  </div>
+                </SpotlightCard>
+              );
+            })}
+
+            <div className="flex items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-white/75 px-4 py-3.5 text-xs text-slate-600">
+              <MapPinIcon className="w-4 h-4 text-rose-500 shrink-0" />
+              <span>
+                Based in <strong className="text-slate-800">{profile.location}</strong> · Available for remote and on-site roles.
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

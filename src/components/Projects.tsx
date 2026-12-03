@@ -1,361 +1,194 @@
 'use client';
 
-import { useState, useRef, useCallback } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { projects, type ProjectItem } from '@/data/portfolio';
+import { ArrowUpRightIcon, LayersIcon } from './Icons';
+import ProjectGlyphSVG from './ProjectGlyphSVG';
+import SpotlightCard from './reactbits/SpotlightCard';
+import SplitText from './reactbits/SplitText';
 
-interface Project {
-  title: string;
-  description: string;
-  image?: string;
-  gradient?: string;
-  readme?: string;
-  tags?: string[];
-  private?: boolean;
-  type: 'company' | 'personal';
-}
-
-const companyProjects: Project[] = [
-  {
-    title: 'Areeva AI',
-    description:
-      'A recruitment platform built at Valueleaf Pvt Ltd. It streamlines the hiring pipeline: job postings, candidate screening, AI interviews, and onboarding, while keeping human oversight in the loop. My work focused on the frontend: dashboards, interview interfaces, and API integration.',
-    image: '/areeva.jpg',
-    tags: ['React.js', 'Next.js', 'Tailwind CSS', 'TypeScript', 'API Integration', 'Dashboard UI'],
-    private: true,
-    type: 'company',
-  },
-  {
-    title: 'Multi Modal Travel Booking System: Hotel Booking',
-    description:
-      'A hotel search results page for a multi-modal travel platform covering trains, flights, buses, and hotels. The challenge was handling complex filter combinations: price, ratings, availability, without slowing the page down. I used React Query for API management and ensured every layout held up on mobile.',
-    image: '/project-1.jpeg',
-    type: 'company',
-  },
-  {
-    title: 'Truck Management System: Fleet Operations Platform',
-    description:
-      'A fleet operations dashboard for SwiftLogistics. I built a mobile-first interface so drivers and dispatchers could track trucks in real time. The main challenge was making the map and tracking data feel instant, even on slower connections.',
-    image: '/project-2.jpg',
-    type: 'company',
-  },
-  {
-    title: 'Brobrooke: Social Fitness Platform',
-    description:
-      'A social fitness app where people log workouts and encourage each other. I built the workout tracker, community feed, and auth flow. The interesting part was designing an activity feed that felt engaging without being overwhelming.',
-    image: '/fitness.jpg',
-    type: 'company',
-  },
-  {
-    title: 'TheWayFinder: Consultancy Web Application',
-    description:
-      'A consultancy website built with Next.js, mostly a brochure with a contact form. I focused on SEO since that was their primary lead channel, and set up dynamic routes so they could add new service pages without touching code.',
-    image: '/wayfinder.jpg',
-    type: 'company',
-  },
+const categories: Array<'All' | ProjectItem['category']> = [
+  'All',
+  'Enterprise SaaS',
+  'API & DevTools',
+  'Web Platforms',
 ];
-
-const personalProjects: Project[] = [
-  {
-    title: 'TrackKit',
-    description:
-      'A lightweight inventory tool for small shop owners who were still relying on spreadsheets. It lets users add products, record sales, and monitor stock levels from a simple dashboard. Built with Prisma and NextAuth, the idea was to make it as straightforward as a notebook but more useful.',
-    image: '/trackkit.jpg',
-    readme: 'https://github.com/mdyasir1/TrackkIt',
-    type: 'personal',
-  },
-  {
-    title: 'Zyora',
-    description:
-      'An e-commerce storefront I&apos;m working on as a side project. It includes product browsing, search and filter, and a persistent cart. I used Framer Motion for transitions. The backend and auth are still in progress.',
-    image: '/zyora.jpg',
-    type: 'personal',
-  },
-];
-
-function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const cardRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
-
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    const card = cardRef.current;
-    if (!card) return;
-
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = (y - centerY) / centerY * -5;
-    const rotateY = (x - centerX) / centerX * 5;
-
-    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
-
-    if (imageRef.current) {
-      const imgX = (x / rect.width - 0.5) * 10;
-      const imgY = (y / rect.height - 0.5) * 10;
-      imageRef.current.style.transform = `scale(1.1) translate(${imgX}px, ${imgY}px)`;
-    }
-  }, []);
-
-  const handleMouseLeave = useCallback(() => {
-    const card = cardRef.current;
-    const img = imageRef.current;
-    if (card) card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-    if (img) img.style.transform = 'scale(1) translate(0px, 0px)';
-  }, []);
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: (index % 6) * 0.08 }}
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="group relative rounded-2xl overflow-hidden backdrop-blur-sm transition-all duration-300"
-      style={{
-        border: '1px solid rgba(212, 175, 55, 0.1)',
-        background: 'rgba(17, 17, 17, 0.6)',
-        willChange: 'transform',
-      }}
-    >
-      {/* Thumbnail */}
-      <div className="relative h-44 overflow-hidden" ref={imageRef}>
-        {project.image ? (
-          <img
-            src={project.image}
-            alt={project.title}
-            className="w-full h-full object-cover transition-transform duration-500"
-            loading="lazy"
-          />
-        ) : (
-          <div
-            className="w-full h-full flex items-center justify-center"
-            style={{ background: 'linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(184, 134, 11, 0.1))' }}
-          >
-            <span
-              className="text-4xl font-bold name-gradient"
-              style={{ fontFamily: 'var(--font-heading)', opacity: 0.3 }}
-            >
-              {project.title.charAt(0)}
-            </span>
-          </div>
-        )}
-
-        {/* Badge */}
-        <div className="absolute top-3 left-3 flex gap-2">
-          <span
-            className="px-2.5 py-1 text-[10px] tracking-[0.1em] rounded-full backdrop-blur-sm uppercase"
-            style={{
-              fontFamily: 'var(--font-jetbrains)',
-              background: 'rgba(10, 10, 10, 0.7)',
-              color: 'var(--accent)',
-              border: '1px solid rgba(212, 175, 55, 0.15)',
-            }}
-          >
-            {project.type === 'company' ? '🏢 Company' : '👤 Personal'}
-          </span>
-          {project.private && (
-            <span
-              className="px-2.5 py-1 text-[10px] tracking-[0.1em] rounded-full backdrop-blur-sm uppercase"
-              style={{
-                fontFamily: 'var(--font-jetbrains)',
-                background: 'rgba(212, 175, 55, 0.1)',
-                color: 'var(--accent)',
-                border: '1px solid rgba(212, 175, 55, 0.2)',
-              }}
-            >
-              🔒 Private
-            </span>
-          )}
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="p-5">
-        <h3
-          className="text-lg font-semibold text-white mb-2"
-          style={{ fontFamily: 'var(--font-heading)' }}
-        >
-          {project.title}
-        </h3>
-
-        {project.tags && (
-          <div className="flex flex-wrap gap-1.5 mb-3">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="px-2 py-0.5 text-[10px] tracking-[0.05em] rounded-full"
-                style={{
-                  fontFamily: 'var(--font-jetbrains)',
-                  border: '1px solid rgba(212, 175, 55, 0.08)',
-                  background: 'rgba(212, 175, 55, 0.03)',
-                  color: 'var(--muted)',
-                }}
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
-
-        <div className="flex gap-3 items-center">
-          <button
-            onClick={() => setIsExpanded(!isExpanded)}
-            className="px-4 py-2 text-xs font-semibold rounded-full transition-all duration-300"
-            style={{
-              fontFamily: 'var(--font-jetbrains)',
-              border: '1px solid rgba(212, 175, 55, 0.2)',
-              color: 'var(--accent)',
-            }}
-          >
-            {isExpanded ? '\u25B2 Hide' : '\u25BC Details'}
-          </button>
-        </div>
-
-        <AnimatePresence>
-          {isExpanded && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="overflow-hidden"
-            >
-              <p className="mt-4 text-sm leading-relaxed whitespace-pre-line" style={{ color: 'var(--muted)' }}>
-                {project.description}
-              </p>
-              {project.readme && (
-                <a
-                  href={project.readme}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-block text-xs hover:underline"
-                  style={{ fontFamily: 'var(--font-jetbrains)', color: 'var(--accent)' }}
-                >
-                  📖 View README →
-                </a>
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </motion.div>
-  );
-}
 
 export default function Projects() {
+  const [selectedCategory, setSelectedCategory] = useState<'All' | ProjectItem['category']>('All');
+
+  const filteredProjects =
+    selectedCategory === 'All'
+      ? projects
+      : projects.filter((p) => p.category === selectedCategory);
+
   return (
-    <section
-      id="projects"
-      className="relative overflow-hidden py-20 sm:py-24 px-6"
-      style={{ borderTop: '1px solid rgba(212, 175, 55, 0.08)', background: 'var(--bg2)' }}
-    >
-      <div
-        className="absolute inset-x-0 bottom-0 h-48 pointer-events-none"
-        style={{ background: 'radial-gradient(circle at bottom, rgba(212, 175, 55, 0.03), transparent 40%)' }}
-      />
-
-      <div className="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-12 sm:mb-14 text-center"
-        >
-          <p
-            className="text-xs tracking-[0.35em] uppercase mb-4"
-            style={{ fontFamily: 'var(--font-jetbrains)', color: 'var(--accent)' }}
-          >
-            Portfolio
-          </p>
-          <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-white"
-            style={{ fontFamily: 'var(--font-heading)' }}
-          >
-            Featured Projects
-          </h2>
-        </motion.div>
-
-        {/* Company Projects */}
-        <div className="mb-14">
-          <motion.h3
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-xl font-semibold text-white mb-6 flex items-center gap-2"
-            style={{ fontFamily: 'var(--font-heading)' }}
-          >
-            <span>🏢</span> Real Time Projects
-          </motion.h3>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {companyProjects.map((project, i) => (
-              <ProjectCard key={project.title} project={project} index={i} />
-            ))}
-
-            {/* And more company */}
+    <section id="projects" className="relative py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+          <div>
             <div
-              className="group relative rounded-2xl border-dashed overflow-hidden flex items-center justify-center min-h-[200px] transition-all duration-500"
-              style={{
-                border: '1px dashed rgba(212, 175, 55, 0.15)',
-                background: 'rgba(17, 17, 17, 0.4)',
-              }}
+              className="inline-flex items-center gap-2 rounded-full border border-rose-200/80 bg-rose-50/80 px-3.5 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-rose-600 mb-4"
+              style={{ fontFamily: 'var(--font-mono)' }}
             >
-              <div className="text-center p-6">
-                <span className="text-3xl sm:text-4xl block mb-3 opacity-60 group-hover:opacity-100 transition-opacity">...</span>
-                <p
-                  className="text-sm font-semibold transition-colors"
-                  style={{ fontFamily: 'var(--font-jetbrains)', color: 'var(--muted)' }}
-                >
-                  And more
-                </p>
-              </div>
+              <LayersIcon className="w-3.5 h-3.5" />
+              Selected Work
             </div>
+            <SplitText
+              text="Production Projects & Platforms"
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-light tracking-[-0.03em] text-slate-900 leading-tight"
+              as="h2"
+            />
+            <p className="mt-3 max-w-2xl text-sm sm:text-base text-slate-600 leading-relaxed">
+              Enterprise SaaS products, multi-portal systems, freelance developer tools, and client web platforms built across 3.6+ years of professional work.
+            </p>
           </div>
-        </div>
 
-        {/* Personal Projects */}
-        <div>
-          <motion.h3
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-xl font-semibold text-white mb-6 flex items-center gap-2"
-            style={{ fontFamily: 'var(--font-heading)' }}
-          >
-            <span>👤</span> Personal Projects
-          </motion.h3>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {personalProjects.map((project, i) => (
-              <ProjectCard key={project.title} project={project} index={i + 10} />
-            ))}
+          <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-slate-200/80 bg-white/90 p-1.5 shadow-xs self-start lg:self-auto">
+            {categories.map((cat) => {
+              const isActive = selectedCategory === cat;
+              const count =
+                cat === 'All'
+                  ? projects.length
+                  : projects.filter((p) => p.category === cat).length;
 
-            {/* And more card */}
-            <a
-              href="https://github.com/mdyasir1"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative rounded-2xl border-dashed overflow-hidden flex items-center justify-center min-h-[200px] transition-all duration-500"
-              style={{
-                border: '1px dashed rgba(212, 175, 55, 0.15)',
-                background: 'rgba(17, 17, 17, 0.4)',
-              }}
-            >
-              <div className="text-center p-6">
-                <span className="text-3xl sm:text-4xl block mb-3 opacity-60 group-hover:opacity-100 transition-opacity">...</span>
-                <p
-                  className="text-sm font-semibold transition-colors"
-                  style={{ fontFamily: 'var(--font-jetbrains)', color: 'var(--muted)' }}
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`relative rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                    isActive ? 'text-white' : 'text-slate-600 hover:text-slate-900'
+                  }`}
                 >
-                  View more on GitHub →
-                </p>
-              </div>
-            </a>
+                  {isActive && (
+                    <motion.span
+                      layoutId="project-filter-pill"
+                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-rose-600 to-violet-600 shadow-sm"
+                    />
+                  )}
+                  <span className="relative z-10 flex items-center gap-1.5">
+                    {cat}
+                    <span className={`text-[10px] ${isActive ? 'text-white/80' : 'text-slate-400'}`}>
+                      {count}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
+
+        <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, idx) => (
+              <motion.div
+                key={project.id}
+                layout
+                initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.35, delay: idx * 0.04 }}
+                className={idx === 0 && selectedCategory === 'All' ? 'md:col-span-2 lg:col-span-2' : ''}
+              >
+                <SpotlightCard
+                  spotlightColor={`${project.accentFrom}18`}
+                  className="h-full p-6 sm:p-7 flex flex-col justify-between"
+                >
+                  <div>
+                    <div
+                      className="mb-5 rounded-2xl border border-slate-200/70 px-4 py-3.5"
+                      style={{
+                        background: `linear-gradient(135deg, ${project.badgeColor} 0%, rgba(255,255,255,0.96) 100%)`,
+                      }}
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <span
+                          className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase border border-slate-200/70"
+                          style={{ fontFamily: 'var(--font-mono)', color: project.accentFrom }}
+                        >
+                          <span
+                            className="h-1.5 w-1.5 rounded-full"
+                            style={{ backgroundColor: project.accentFrom }}
+                          />
+                          {project.company}
+                        </span>
+                        <span
+                          className="text-[11px] font-medium text-slate-500"
+                          style={{ fontFamily: 'var(--font-mono)' }}
+                        >
+                          {project.period}
+                        </span>
+                      </div>
+
+                      <ProjectGlyphSVG
+                        glyph={project.glyph}
+                        accentFrom={project.accentFrom}
+                        accentTo={project.accentTo}
+                      />
+                    </div>
+
+                    <div className="flex items-start justify-between gap-3 mb-2">
+                      <div>
+                        <h3
+                          className="text-xl sm:text-[1.35rem] font-semibold tracking-tight text-slate-900"
+                          style={{ fontFamily: 'var(--font-display)' }}
+                        >
+                          {project.title}
+                        </h3>
+                        <p className="text-xs font-medium text-slate-500 mt-0.5">
+                          {project.subtitle}
+                        </p>
+                      </div>
+
+                      {project.url && project.domain && (
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="shrink-0 inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-semibold text-slate-700 transition-all hover:border-slate-300 hover:bg-white hover:text-rose-600"
+                          style={{ fontFamily: 'var(--font-mono)' }}
+                        >
+                          {project.domain}
+                          <ArrowUpRightIcon className="w-3 h-3" />
+                        </a>
+                      )}
+                    </div>
+
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                      {project.summary}
+                    </p>
+
+                    <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4">
+                      {project.highlights.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                          <span
+                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                            style={{ backgroundColor: project.accentFrom }}
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap gap-1.5 pt-4 border-t border-slate-100">
+                    {project.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-lg border border-slate-200/80 bg-slate-50/90 px-2.5 py-1 text-[11px] font-medium text-slate-700"
+                        style={{ fontFamily: 'var(--font-mono)' }}
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </SpotlightCard>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );
