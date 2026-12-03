@@ -227,6 +227,7 @@ export default function RootLayout({
                 '@context': 'https://schema.org',
                 '@type': 'Person',
                 '@id': 'https://mdyasir.me/#person',
+                identifier: 'mdyasirarafath',
                 name: 'M Yasir Arafath',
                 alternateName: [
                   'Mohammad Yasir Arafath',
@@ -329,10 +330,10 @@ export default function RootLayout({
                     '@type': 'ListItem',
                     position: 1,
                     item: {
-                      '@type': 'SoftwareApplication',
+                      '@type': 'CreativeWork',
                       name: 'Areeva',
-                      applicationCategory: 'BusinessApplication',
                       url: 'https://areeva.ai',
+                      creator: { '@id': 'https://mdyasir.me/#person' },
                       description:
                         'AI-powered recruitment and interview platform built with React.js, Tailwind CSS, Ant Design, REST APIs, Node.js, JSON-LD (AEO), and Zoho Bookings.',
                     },
@@ -341,10 +342,10 @@ export default function RootLayout({
                     '@type': 'ListItem',
                     position: 2,
                     item: {
-                      '@type': 'SoftwareApplication',
+                      '@type': 'CreativeWork',
                       name: 'Areeva CWM',
-                      applicationCategory: 'BusinessApplication',
                       url: 'https://cwm.areeva.ai',
+                      creator: { '@id': 'https://mdyasir.me/#person' },
                       description:
                         'Enterprise contingent workforce management platform supporting Client, MSP, Vendor, Candidate, and Platform Admin portals using Next.js, React.js, TypeScript, Tailwind CSS, and next-intl.',
                     },
@@ -353,10 +354,10 @@ export default function RootLayout({
                     '@type': 'ListItem',
                     position: 3,
                     item: {
-                      '@type': 'SoftwareApplication',
+                      '@type': 'CreativeWork',
                       name: 'KERO',
-                      applicationCategory: 'DeveloperApplication',
                       url: 'https://keroapi.com',
+                      creator: { '@id': 'https://mdyasir.me/#person' },
                       description:
                         'API development and testing platform built with React.js, Next.js, TypeScript, Tailwind CSS, Postman workflows, GSAP, and Framer Motion.',
                     },
@@ -365,8 +366,9 @@ export default function RootLayout({
                     '@type': 'ListItem',
                     position: 4,
                     item: {
-                      '@type': 'WebApplication',
+                      '@type': 'CreativeWork',
                       name: 'TheWayFinder Overseas',
+                      creator: { '@id': 'https://mdyasir.me/#person' },
                       description:
                         'Study abroad consultancy web platform built with Next.js, TypeScript, Tailwind CSS, and REST APIs.',
                     },
@@ -375,8 +377,9 @@ export default function RootLayout({
                     '@type': 'ListItem',
                     position: 5,
                     item: {
-                      '@type': 'WebApplication',
+                      '@type': 'CreativeWork',
                       name: 'Brobooke',
+                      creator: { '@id': 'https://mdyasir.me/#person' },
                       description:
                         'Social fitness platform built with Next.js, TypeScript, Tailwind CSS, shadcn/ui, and REST APIs.',
                     },
@@ -385,8 +388,9 @@ export default function RootLayout({
                     '@type': 'ListItem',
                     position: 6,
                     item: {
-                      '@type': 'WebApplication',
+                      '@type': 'CreativeWork',
                       name: 'Zaggle',
+                      creator: { '@id': 'https://mdyasir.me/#person' },
                       description:
                         'Hotel booking system built with React.js, TypeScript, Tailwind CSS, Figma specs, React Query, and REST APIs.',
                     },
@@ -395,8 +399,9 @@ export default function RootLayout({
                     '@type': 'ListItem',
                     position: 7,
                     item: {
-                      '@type': 'WebApplication',
+                      '@type': 'CreativeWork',
                       name: 'Truck Management System',
+                      creator: { '@id': 'https://mdyasir.me/#person' },
                       description:
                         'Fleet operations dashboard built with Next.js, TypeScript, Tailwind CSS, HTML5, and CSS3.',
                     },
