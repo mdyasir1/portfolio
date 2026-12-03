@@ -1,37 +1,58 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import gsap from 'gsap';
 import { profile } from '@/data/portfolio';
 import SplitText from './reactbits/SplitText';
 import BlurText from './reactbits/BlurText';
+import ShinyText from './reactbits/ShinyText';
 
 export default function About() {
   const visualRef = useRef<HTMLDivElement>(null);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.to('.about-orbit-svg', {
-        rotation: 360,
-        duration: 28,
-        repeat: -1,
-        ease: 'none',
-        transformOrigin: 'center center',
-      });
-
-      gsap.to('.about-float-badge', {
-        y: -7,
-        duration: 2.8,
+      gsap.to('.about-prism-back', {
+        rotation: -8,
+        y: -5,
+        duration: 4.5,
         repeat: -1,
         yoyo: true,
-        stagger: 0.4,
+        ease: 'sine.inOut',
+      });
+
+      gsap.to('.about-prism-mid', {
+        rotation: 6,
+        y: 5,
+        duration: 5.2,
+        repeat: -1,
+        yoyo: true,
         ease: 'sine.inOut',
       });
     }, visualRef);
 
     return () => ctx.revert();
   }, []);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: (0.5 - py) * 10,
+      ry: (px - 0.5) * 12,
+      gx: px * 100,
+      gy: py * 100,
+      active: true,
+    });
+  };
+
+  const resetTilt = () => {
+    setTilt({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
+  };
 
   return (
     <section
@@ -41,65 +62,62 @@ export default function About() {
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] items-center">
           <div ref={visualRef} className="relative flex items-center justify-center py-6">
-            <div className="relative h-72 w-72 sm:h-80 sm:w-80 flex items-center justify-center">
+            <div
+              onPointerMove={handlePointerMove}
+              onPointerLeave={resetTilt}
+              className="relative h-72 w-72 sm:h-80 sm:w-80 flex items-center justify-center [perspective:900px]"
+            >
+              {/* Soft Ambient Aura */}
               <div
                 aria-hidden="true"
-                className="absolute inset-4 rounded-full blur-2xl opacity-60"
+                className="absolute inset-2 rounded-[2.5rem] blur-2xl opacity-55"
                 style={{
                   background:
-                    'linear-gradient(135deg, rgba(225,29,72,0.2), rgba(124,58,237,0.2), rgba(14,165,233,0.16))',
+                    'linear-gradient(135deg, rgba(225,29,72,0.22), rgba(124,58,237,0.2), rgba(14,165,233,0.18))',
                 }}
               />
 
-              <svg
-                className="about-orbit-svg pointer-events-none absolute inset-0 h-full w-full"
-                viewBox="0 0 320 320"
-                fill="none"
+              {/* Layered Kinetic Glass Prism Cards */}
+              <div
                 aria-hidden="true"
-              >
-                <defs>
-                  <linearGradient id="portraitRing" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#E11D48" />
-                    <stop offset="50%" stopColor="#7C3AED" />
-                    <stop offset="100%" stopColor="#0EA5E9" />
-                  </linearGradient>
-                </defs>
-                <circle
-                  cx="160"
-                  cy="160"
-                  r="148"
-                  stroke="url(#portraitRing)"
-                  strokeWidth="1.5"
-                  strokeDasharray="10 12"
-                />
-                <circle cx="160" cy="12" r="4.5" fill="#E11D48" />
-                <circle cx="308" cy="160" r="4" fill="#7C3AED" />
-                <circle cx="160" cy="308" r="3.5" fill="#0EA5E9" />
-              </svg>
+                className="about-prism-back pointer-events-none absolute inset-4 rounded-[2.25rem] border border-rose-200/70 bg-gradient-to-br from-rose-500/12 via-violet-500/10 to-sky-500/12 shadow-[0_18px_40px_-16px_rgba(225,29,72,0.2)] -rotate-5"
+              />
+              <div
+                aria-hidden="true"
+                className="about-prism-mid pointer-events-none absolute inset-5 rounded-[2.15rem] border border-white/80 bg-white/45 backdrop-blur-md shadow-[0_14px_34px_-14px_rgba(15,23,42,0.12)] rotate-4"
+              />
 
-              <div className="relative h-56 w-56 sm:h-64 sm:w-64 overflow-hidden rounded-full border-4 border-white shadow-[0_20px_50px_-15px_rgba(15,23,42,0.2)] bg-slate-100">
+              {/* 3D Interactive Portrait Frame */}
+              <div
+                className="relative h-60 w-60 sm:h-68 sm:w-68 overflow-hidden rounded-[2rem] border-2 border-white/95 bg-slate-100 shadow-[0_24px_55px_-15px_rgba(15,23,42,0.24)] transition-transform duration-300 ease-out"
+                style={{
+                  transform: `rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg) scale(${tilt.active ? 1.02 : 1})`,
+                }}
+              >
                 <Image
                   src="/yasir.png"
                   alt="M Yasir Arafath - Software Developer and Frontend Engineer in Vijayawada and Hyderabad"
                   fill
-                  sizes="(max-width: 640px) 224px, 256px"
+                  sizes="(max-width: 640px) 240px, 272px"
                   className="object-cover object-top"
                   priority
                 />
-              </div>
 
-              <div
-                className="about-float-badge absolute -top-1 right-2 sm:right-0 rounded-full border border-slate-200/90 bg-white/95 px-3.5 py-1.5 text-[11px] font-semibold text-slate-800 shadow-md backdrop-blur-sm"
-                style={{ fontFamily: 'var(--font-mono)' }}
-              >
-                <span className="text-rose-600">3.6+</span> Years Exp
-              </div>
+                {/* Subtle Soft Gloss Highlight (Desktop Hover) */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none hidden md:block absolute inset-0 transition-opacity duration-300"
+                  style={{
+                    opacity: tilt.active ? 0.55 : 0,
+                    background: `radial-gradient(240px circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.42), transparent 65%)`,
+                  }}
+                />
 
-              <div
-                className="about-float-badge absolute bottom-3 -left-2 sm:left-0 rounded-full border border-slate-200/90 bg-white/95 px-3.5 py-1.5 text-[11px] font-semibold text-slate-800 shadow-md backdrop-blur-sm"
-                style={{ fontFamily: 'var(--font-mono)' }}
-              >
-                <span className="text-violet-600">React</span> · Next.js · GSAP
+                {/* Bottom Studio Gradient Accent Strip */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-rose-500 via-violet-500 to-sky-500"
+                />
               </div>
             </div>
           </div>
@@ -121,8 +139,28 @@ export default function About() {
 
             <div className="space-y-4 text-sm sm:text-base leading-relaxed text-slate-600">
               <BlurText delay={0.05}>
-                I&apos;m <strong className="font-semibold text-slate-900">{profile.name}</strong>, a
-                Software Developer from Andhra Pradesh ({profile.location}) with{' '}
+                I&apos;m{' '}
+                <ShinyText
+            text={profile.name}
+            color="#0f172a"
+            shineColor="#f43f5e"
+            speed={3}
+            shineWidth={10}
+            softness={0.6}
+            trigger="loop"
+            delay={0}
+            angle={120}
+            bands={1}
+            glow={0}
+            direction="right"
+            easing="smooth"
+            yoyo={false}
+            followPointer={false}
+            pauseOnHover={false}
+            disabled={false}
+            className="font-semibold"
+          />
+                , a Software Developer from Andhra Pradesh ({profile.location}) with{' '}
                 <strong className="font-semibold text-slate-900">3.6+ years</strong> of experience
                 building and maintaining web applications using React.js, Next.js, TypeScript,
                 JavaScript, Node.js, and modern UI engineering tools.
@@ -140,15 +178,25 @@ export default function About() {
               </BlurText>
               <BlurText delay={0.22}>
                 Across frontend architecture, UI engineering, API integration and testing, and
-                backend integrations with Node.js, Express, Prisma, MySQL, and Nodemailer, I focus
-                on maintainable code, multilingual interfaces (<code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">next-intl</code>),
-                and structured data (<code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">JSON-LD</code> for SEO and AEO).
+                backend integrations with Node.js, Express, Prisma, MySQL, MongoDB, and Nodemailer,
+                I focus on maintainable code, multilingual interfaces (
+                <code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">
+                  next-intl
+                </code>
+                ), and structured data (
+                <code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">
+                  JSON-LD
+                </code>{' '}
+                for SEO and AEO).
               </BlurText>
             </div>
 
             <div className="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200/80">
               <div>
-                <p className="text-xs uppercase tracking-wider text-slate-400" style={{ fontFamily: 'var(--font-mono)' }}>
+                <p
+                  className="text-xs uppercase tracking-wider text-slate-400"
+                  style={{ fontFamily: 'var(--font-mono)' }}
+                >
                   Languages
                 </p>
                 <p className="mt-1 text-sm font-semibold text-slate-800">
@@ -156,7 +204,10 @@ export default function About() {
                 </p>
               </div>
               <div>
-                <p className="text-xs uppercase tracking-wider text-slate-400" style={{ fontFamily: 'var(--font-mono)' }}>
+                <p
+                  className="text-xs uppercase tracking-wider text-slate-400"
+                  style={{ fontFamily: 'var(--font-mono)' }}
+                >
                   Focus
                 </p>
                 <p className="mt-1 text-sm font-semibold text-slate-800">
@@ -164,7 +215,10 @@ export default function About() {
                 </p>
               </div>
               <div>
-                <p className="text-xs uppercase tracking-wider text-slate-400" style={{ fontFamily: 'var(--font-mono)' }}>
+                <p
+                  className="text-xs uppercase tracking-wider text-slate-400"
+                  style={{ fontFamily: 'var(--font-mono)' }}
+                >
                   Availability
                 </p>
                 <p className="mt-1 text-sm font-semibold text-emerald-600">

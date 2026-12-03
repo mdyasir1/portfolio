@@ -57,7 +57,7 @@ export default function GlareHover({
       <div
         ref={overlayRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-20"
+        className="pointer-events-none hidden md:block absolute inset-0 z-20"
         style={{
           background: `linear-gradient(${glareAngle}deg, transparent 40%, ${rgba} 50%, transparent 60%)`,
           backgroundSize: `${glareSize}% ${glareSize}%, 100% 100%`,

@@ -39,12 +39,12 @@ export function MagicBentoCard({
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`group relative overflow-hidden rounded-3xl border border-slate-200/85 bg-white/95 shadow-[0_8px_28px_-10px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-16px_rgba(15,23,42,0.12)] ${className}`}
+      className={`group relative overflow-hidden rounded-3xl border border-slate-200/85 bg-white/95 shadow-[0_8px_28px_-10px_rgba(15,23,42,0.06)] transition-all duration-300 md:hover:-translate-y-1 md:hover:shadow-[0_22px_44px_-16px_rgba(15,23,42,0.12)] ${className}`}
     >
       {/* Dynamic border glow mask */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-3xl transition-opacity duration-300"
+        className="pointer-events-none hidden md:block absolute inset-0 rounded-3xl transition-opacity duration-300"
         style={{
           opacity: hovered ? 1 : 0,
           padding: '1.5px',
@@ -58,7 +58,7 @@ export function MagicBentoCard({
       {/* Subtle ambient radial fill */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        className="pointer-events-none hidden md:block absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: hovered ? 1 : 0,
           background: `radial-gradient(420px circle at ${coords.x}px ${coords.y}px, rgba(${glowColor}, 0.06), transparent 65%)`,

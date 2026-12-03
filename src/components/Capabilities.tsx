@@ -200,8 +200,8 @@ export default function Capabilities() {
           </BlurText>
         </div>
 
-        {/* Category Selector for BounceCards */}
-        <div className="mb-4 flex justify-center">
+        {/* Category Selector for BounceCards (Desktop & Tablet) */}
+        <div className="mb-4 hidden md:flex justify-center">
           <div className="flex flex-wrap items-center justify-center gap-1 rounded-2xl border border-slate-200/85 bg-white/95 p-1 shadow-xs">
             {bounceTabs.map((tab) => {
               const active = tab.id === activeTabId;
@@ -234,9 +234,9 @@ export default function Capabilities() {
           </div>
         </div>
 
-        {/* React Bits BounceCards Fan */}
-        <div className="mb-12 flex justify-center">
-          <div className="scale-[0.46] sm:scale-[0.72] md:scale-[0.88] lg:scale-100 origin-center transition-transform">
+        {/* React Bits BounceCards Fan (Desktop & Tablet) */}
+        <div className="mb-12 hidden md:flex justify-center">
+          <div className="md:scale-[0.82] lg:scale-100 origin-center transition-transform">
             <BounceCards
               key={activeTabId}
               images={bounceItems}

@@ -106,13 +106,63 @@ export default function Projects() {
                           {project.domain}
                         </span>
                       )}
-                      <ArrowRightIcon
-                        className={`w-3.5 h-3.5 transition-transform ${
-                          isSelected ? 'translate-x-0.5 text-slate-900' : 'text-slate-300 group-hover:text-slate-500'
-                        }`}
-                      />
+                        <ArrowRightIcon
+                          className={`w-3.5 h-3.5 transition-transform ${
+                            isSelected ? 'translate-x-0.5 text-slate-900' : 'text-slate-300 group-hover:text-slate-500'
+                          }`}
+                        />
+                      </div>
                     </div>
-                  </div>
+
+                    {/* Mobile Inline Project Details (replaces CardSwap on small screens) */}
+                    {isSelected && (
+                      <div className="md:hidden mt-3.5 pt-3 border-t border-slate-100 pl-2 space-y-2.5 text-left">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span
+                            className="text-[11px] font-medium text-slate-500"
+                            style={{ fontFamily: 'var(--font-mono)' }}
+                          >
+                            {project.period}
+                          </span>
+                          {project.url && project.domain && (
+                            <a
+                              href={project.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700"
+                              style={{ fontFamily: 'var(--font-mono)' }}
+                            >
+                              {project.domain}
+                              <ArrowUpRightIcon className="w-3 h-3" />
+                            </a>
+                          )}
+                        </div>
+                        <p className="text-xs leading-relaxed text-slate-600">{project.summary}</p>
+                        <ul className="space-y-1">
+                          {project.highlights.slice(0, 2).map((item) => (
+                            <li key={item} className="flex items-start gap-2 text-[11.5px] text-slate-600 leading-snug">
+                              <span
+                                className="mt-1.5 h-1 w-1 shrink-0 rounded-full"
+                                style={{ backgroundColor: project.accentFrom }}
+                              />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {project.stack.slice(0, 5).map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded-lg border border-slate-200/80 bg-slate-50 px-2 py-0.5 text-[10px] font-medium text-slate-700"
+                              style={{ fontFamily: 'var(--font-mono)' }}
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                 </button>
               );
             })}
@@ -122,23 +172,25 @@ export default function Projects() {
                 className="text-xs text-slate-400"
                 style={{ fontFamily: 'var(--font-mono)' }}
               >
-                0{activeIndex + 1} / 0{projects.length} · Hover, click, or drag cards
+                0{activeIndex + 1} / 0{projects.length} ·{' '}
+                <span className="hidden md:inline">Hover, click, or drag cards</span>
+                <span className="md:hidden">Tap any project to expand details</span>
               </span>
             </div>
           </div>
 
-          {/* Right: React Bits Spring-Physics CardSwap Stack */}
-          <div className="flex items-center justify-center min-h-[420px] sm:min-h-[480px]">
+          {/* Right: React Bits Spring-Physics CardSwap Stack (Hidden on Mobile) */}
+          <div className="hidden md:flex items-center justify-center min-h-[420px]">
             <CardSwap
               ref={swapRef}
-              width={500}
-              height={405}
-              cardDistance={42}
-              verticalDistance={42}
-              depth={75}
+              width={480}
+              height={345}
+              cardDistance={38}
+              verticalDistance={38}
+              depth={70}
               skewAmount={4}
               visibleCards={4}
-              cardRadius={22}
+              cardRadius={20}
               delay={4200}
               speed={1}
               bounce={0.35}
@@ -159,9 +211,9 @@ export default function Projects() {
                       background: `linear-gradient(90deg, ${project.accentFrom}, ${project.accentTo})`,
                     }}
                   />
-                  <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between overflow-hidden">
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between overflow-hidden">
                     <div>
-                      <div className="flex items-center justify-between gap-2 mb-3.5">
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
                         <div className="flex items-center gap-2">
                           <span
                             className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
@@ -188,7 +240,7 @@ export default function Projects() {
                             rel="noopener noreferrer"
                             onPointerDown={(e) => e.stopPropagation()}
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-rose-600"
+                            className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-rose-600"
                             style={{ fontFamily: 'var(--font-mono)' }}
                           >
                             {project.domain}
@@ -198,7 +250,7 @@ export default function Projects() {
                       </div>
 
                       <h3
-                        className="text-2xl font-semibold tracking-tight text-slate-900"
+                        className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900"
                         style={{ fontFamily: 'var(--font-display)' }}
                       >
                         {project.title}
@@ -207,15 +259,15 @@ export default function Projects() {
                         {project.subtitle}
                       </p>
 
-                      <p className="mt-3 text-[13px] leading-relaxed text-slate-600 line-clamp-2">
+                      <p className="mt-2.5 text-[12.5px] leading-relaxed text-slate-600 line-clamp-2">
                         {project.summary}
                       </p>
 
-                      <ul className="mt-3.5 space-y-1.5 border-t border-slate-100 pt-3">
-                        {project.highlights.slice(0, 3).map((item) => (
-                          <li key={item} className="flex items-start gap-2 text-xs text-slate-600 leading-snug">
+                      <ul className="mt-2.5 space-y-1 border-t border-slate-100 pt-2.5">
+                        {project.highlights.slice(0, 2).map((item) => (
+                          <li key={item} className="flex items-start gap-2 text-[11.5px] text-slate-600 leading-snug">
                             <span
-                              className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                              className="mt-1.5 h-1 w-1 shrink-0 rounded-full"
                               style={{ backgroundColor: project.accentFrom }}
                             />
                             <span className="line-clamp-2">{item}</span>
@@ -224,7 +276,7 @@ export default function Projects() {
                       </ul>
                     </div>
 
-                    <div className="mt-4 flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
+                    <div className="mt-3 flex flex-wrap gap-1.5 pt-2.5 border-t border-slate-100">
                       {project.stack.slice(0, 6).map((tech) => (
                         <span
                           key={tech}

@@ -2,13 +2,14 @@
 
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { heroMetrics, profile, techMarquee } from '@/data/portfolio';
+import { heroMetrics, profile /* , techMarquee */ } from '@/data/portfolio';
 import { ArrowRightIcon, DownloadIcon } from './Icons';
 import HeroAmbientSVG from './HeroAmbientSVG';
 import CountUp from './reactbits/CountUp';
 import Magnet from './reactbits/Magnet';
 import BlurText from './reactbits/BlurText';
 import StrokeText from './reactbits/StrokeText';
+import ShinyText from './reactbits/ShinyText';
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -114,7 +115,28 @@ export default function Hero() {
           delay={0.22}
           className="mx-auto mt-6 max-w-2xl text-base sm:text-[17px] leading-relaxed text-slate-600"
         >
-          I&apos;m <strong className="font-semibold text-slate-900">{profile.name}</strong>, a Software Developer with 3.6+ years of experience building React.js, Next.js, and TypeScript applications, enterprise SaaS portals, and API tools.
+          I&apos;m{' '}
+          <ShinyText
+            text={profile.name}
+            color="#0f172a"
+            shineColor="#f43f5e"
+            speed={3}
+            shineWidth={10}
+            softness={0.6}
+            trigger="loop"
+            delay={0}
+            angle={120}
+            bands={1}
+            glow={0}
+            direction="right"
+            easing="smooth"
+            yoyo={false}
+            followPointer={false}
+            pauseOnHover={false}
+            disabled={false}
+            className="font-semibold"
+          />
+          , a Software Developer with 3.6+ years of experience building React.js, Next.js, and TypeScript applications, enterprise SaaS portals, and API tools.
         </BlurText>
 
         <div className="hero-stagger mt-9 flex flex-wrap items-center justify-center gap-3.5">
@@ -167,6 +189,7 @@ export default function Hero() {
         </div>
       </div>
 
+      {/* Auto-scroll skills marquee
       <div className="relative z-10 mt-14 border-y border-slate-200/60 bg-white/50 py-3.5 overflow-hidden">
         <div className="logo-loop-track items-center gap-10">
           {[...Array(2)].map((_, copyIdx) => (
@@ -189,6 +212,7 @@ export default function Hero() {
           ))}
         </div>
       </div>
+      */}
     </section>
   );
 }
