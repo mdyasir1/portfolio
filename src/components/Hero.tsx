@@ -47,7 +47,7 @@ export default function Hero() {
       ref={sectionRef}
       className="relative isolate overflow-hidden pt-28 pb-8 sm:pt-36 sm:pb-12"
     >
-      {/* Clean Pastel Radial Glows matching reference serenity */}
+      {/* Soft Pastel Radial Glows */}
       <div
         aria-hidden="true"
         className="hero-blob-left pointer-events-none absolute -top-28 -left-24 h-[460px] w-[460px] rounded-full opacity-80 blur-[100px]"
@@ -63,12 +63,10 @@ export default function Hero() {
         }}
       />
 
-      {/* Subtle Edge-Only GSAP Animated SVG Curves */}
+      {/* Perimeter GSAP Moving SVG */}
       <HeroAmbientSVG />
 
-      {/* Centered Hero Content */}
       <div className="relative z-10 mx-auto max-w-5xl px-5 sm:px-6 lg:px-8 text-center">
-        {/* Status Pill */}
         <a
           href="#experience"
           className="hero-stagger inline-flex items-center gap-2.5 rounded-full border border-slate-200/90 bg-white/95 px-4 py-1.5 text-xs sm:text-[13px] font-medium text-slate-700 shadow-[0_2px_16px_-4px_rgba(15,23,42,0.08)] transition-colors hover:border-slate-300 mb-8"
@@ -83,23 +81,20 @@ export default function Hero() {
           <ChevronRightIcon className="w-3.5 h-3.5 text-slate-400" />
         </a>
 
-        {/* Clean Display Headline */}
         <h1
           className="hero-stagger mx-auto max-w-4xl text-[2.5rem] sm:text-6xl lg:text-[4.4rem] font-light tracking-[-0.035em] leading-[1.08] text-slate-900"
           style={{ fontFamily: 'var(--font-display)' }}
         >
-          Senior Frontend Engineering
+          Building Scalable Web Apps
           <span className="block font-normal gradient-headline mt-1 pb-1">
-            for Modern Web Products.
+            &amp; Modern UI Systems.
           </span>
         </h1>
 
-        {/* Grounded Senior Subheadline */}
         <p className="hero-stagger mx-auto mt-6 max-w-2xl text-base sm:text-[17px] leading-relaxed text-slate-600">
-          Hi, I&apos;m <strong className="font-semibold text-slate-900">{profile.name}</strong>. I build fast, maintainable React and Next.js applications, multi-portal SaaS platforms, and interactive web experiences with TypeScript, Tailwind CSS, and GSAP.
+          I&apos;m <strong className="font-semibold text-slate-900">{profile.name}</strong>, a Software Developer with 3.6+ years of experience building React.js, Next.js, and TypeScript applications, enterprise SaaS portals, and API tools.
         </p>
 
-        {/* Dual Pill CTAs */}
         <div className="hero-stagger mt-9 flex flex-wrap items-center justify-center gap-3.5">
           <Magnet padding={28} magnetStrength={4}>
             <a
@@ -124,7 +119,6 @@ export default function Hero() {
           </Magnet>
         </div>
 
-        {/* Open 4-Column Metrics Row (No Heavy Card Wrapper) */}
         <div className="hero-stagger mx-auto mt-16 max-w-4xl border-t border-slate-200/70 pt-10">
           <div className="grid grid-cols-2 gap-y-8 gap-x-6 sm:grid-cols-4">
             {heroMetrics.map((metric) => (
@@ -151,7 +145,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Clean Minimal Tech Strip */}
       <div className="relative z-10 mt-14 border-y border-slate-200/60 bg-white/50 py-3.5 overflow-hidden">
         <div className="logo-loop-track items-center gap-10">
           {[...Array(2)].map((_, copyIdx) => (

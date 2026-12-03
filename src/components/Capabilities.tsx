@@ -25,7 +25,7 @@ export default function Capabilities() {
           ease: 'power3.out',
           scrollTrigger: {
             trigger: '.cap-grid',
-            start: 'top 84%',
+            start: 'top 86%',
             once: true,
           },
         }
@@ -55,7 +55,7 @@ export default function Capabilities() {
             as="h2"
           />
           <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-slate-600">
-            Technologies and practices I use day to day across component systems, state management, animation, internationalization, and SEO.
+            Technologies and tools I use across frontend engineering, UI systems, animation, API integration, testing, and backend workflows.
           </p>
         </div>
 
@@ -69,7 +69,7 @@ export default function Capabilities() {
                       className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] mb-1.5"
                       style={{ fontFamily: 'var(--font-mono)', color: group.accent }}
                     >
-                      0{idx + 1} / {group.subtitle}
+                      {group.subtitle}
                     </span>
                     <h3
                       className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900"

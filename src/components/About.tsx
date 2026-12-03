@@ -39,7 +39,6 @@ export default function About() {
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] items-center">
-          {/* Portrait with GSAP Animated SVG Ring */}
           <div ref={visualRef} className="relative flex items-center justify-center py-6">
             <div className="relative h-72 w-72 sm:h-80 sm:w-80 flex items-center justify-center">
               <div
@@ -80,7 +79,7 @@ export default function About() {
               <div className="relative h-56 w-56 sm:h-64 sm:w-64 overflow-hidden rounded-full border-4 border-white shadow-[0_20px_50px_-15px_rgba(15,23,42,0.2)] bg-slate-100">
                 <Image
                   src="/yasir.png"
-                  alt="M Yasir Arafath - Software Developer"
+                  alt="M Yasir Arafath - Software Developer and Frontend Engineer in Vijayawada and Hyderabad"
                   fill
                   sizes="(max-width: 640px) 224px, 256px"
                   className="object-cover object-top"
@@ -104,7 +103,6 @@ export default function About() {
             </div>
           </div>
 
-          {/* Bio Narrative */}
           <div className="space-y-6">
             <div>
               <span
@@ -123,27 +121,27 @@ export default function About() {
             <div className="space-y-4 text-sm sm:text-base leading-relaxed text-slate-600">
               <p>
                 I&apos;m <strong className="font-semibold text-slate-900">{profile.name}</strong>, a
-                Software Developer based in India ({profile.location}) with{' '}
+                Software Developer from Andhra Pradesh ({profile.location}) with{' '}
                 <strong className="font-semibold text-slate-900">3.6+ years</strong> of experience
-                building and maintaining web applications with React.js, Next.js, TypeScript, and
-                JavaScript.
+                building and maintaining web applications using React.js, Next.js, TypeScript,
+                JavaScript, Node.js, and modern UI engineering tools.
               </p>
               <p>
-                After completing my B.Tech in Electrical and Electronics Engineering at{' '}
-                <span className="font-medium text-slate-800">RGUKT Nuzvid (2024)</span>, I moved
-                from a Frontend Intern role at{' '}
-                <span className="font-medium text-slate-800">Trangla Innovations</span> into
-                full-time product engineering. Today I work at{' '}
+                After earning my B.Tech at{' '}
+                <span className="font-medium text-slate-800">RGUKT Nuzvid (2024)</span>, I
+                progressed from a Frontend Intern at{' '}
+                <span className="font-medium text-slate-800">Trangla Innovations</span> in
+                Hyderabad into full-time software engineering. Currently I work at{' '}
                 <span className="font-medium text-slate-800">Valueleaf Ltd</span> on enterprise SaaS
                 platforms (<span className="font-medium text-rose-600">Areeva</span> and{' '}
                 <span className="font-medium text-violet-600">Areeva CWM</span>), alongside freelance
                 frontend work on <span className="font-medium text-sky-600">KERO</span>.
               </p>
               <p>
-                My daily work covers reusable component design, REST API integration, multilingual
-                support (<code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">next-intl</code>),
-                structured data (<code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">JSON-LD</code> for AEO),
-                code reviews, and responsive UI animations with GSAP and React Bits.
+                Across frontend architecture, UI engineering, API integration and testing, and
+                backend integrations with Node.js, Express, Prisma, MySQL, and Nodemailer, I focus
+                on maintainable code, multilingual interfaces (<code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">next-intl</code>),
+                and structured data (<code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">JSON-LD</code> for SEO and AEO). I collaborate with teams across Vijayawada, Guntur, Machilipatnam, Nuzvid, Hyderabad, Telangana, Andhra Pradesh, Bangalore, and remote roles worldwide.
               </p>
             </div>
 
@@ -161,7 +159,7 @@ export default function About() {
                   Focus
                 </p>
                 <p className="mt-1 text-sm font-semibold text-slate-800">
-                  SaaS &amp; Multi-Portal UI
+                  UI Architecture &amp; SaaS
                 </p>
               </div>
               <div>

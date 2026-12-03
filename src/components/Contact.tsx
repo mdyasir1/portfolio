@@ -257,7 +257,7 @@ export default function Contact() {
             <div className="flex items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-white/75 px-4 py-3.5 text-xs text-slate-600">
               <MapPinIcon className="w-4 h-4 text-rose-500 shrink-0" />
               <span>
-                Based in <strong className="text-slate-800">{profile.location}</strong> · Available for remote and on-site roles.
+                Based in <strong className="text-slate-800">{profile.location}</strong> · Open to roles across Hyderabad, Vijayawada, Guntur, Bangalore, and remote teams.
               </span>
             </div>
           </div>

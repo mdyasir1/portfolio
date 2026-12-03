@@ -19,7 +19,7 @@ export default function SplitText({
   text,
   className = '',
   delay = 0,
-  stagger = 0.04,
+  stagger = 0.035,
   triggerOnScroll = true,
   as: Tag = 'h2',
 }: SplitTextProps) {
@@ -34,18 +34,17 @@ export default function SplitText({
       if (triggerOnScroll) {
         gsap.fromTo(
           words,
-          { y: 26, opacity: 0, filter: 'blur(6px)' },
+          { y: 22, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            filter: 'blur(0px)',
-            duration: 0.7,
+            duration: 0.65,
             stagger,
             delay,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: el,
-              start: 'top 86%',
+              start: 'top 92%',
               once: true,
             },
           }
@@ -53,12 +52,11 @@ export default function SplitText({
       } else {
         gsap.fromTo(
           words,
-          { y: 28, opacity: 0, filter: 'blur(6px)' },
+          { y: 24, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            filter: 'blur(0px)',
-            duration: 0.75,
+            duration: 0.7,
             stagger,
             delay,
             ease: 'power3.out',

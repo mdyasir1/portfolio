@@ -20,15 +20,15 @@ interface Spark {
   color: string;
 }
 
-const DEFAULT_COLORS = ['#E11D48', '#7C3AED', '#0EA5E9', '#10B981', '#F59E0B'];
+const DEFAULT_COLORS = ['#E11D48', '#7C3AED', '#0EA5E9', '#10B981'];
 
 export default function ClickSpark({
   sparkColor,
   sparkColors = DEFAULT_COLORS,
-  sparkSize = 10,
-  sparkRadius = 22,
-  sparkCount = 8,
-  duration = 420,
+  sparkSize = 7,
+  sparkRadius = 16,
+  sparkCount = 6,
+  duration = 360,
   children,
 }: ClickSparkProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -74,9 +74,9 @@ export default function ClickSpark({
         const y2 = spark.y + (distance + lineLength) * Math.sin(spark.angle);
 
         ctx.strokeStyle = spark.color;
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 1.75;
         ctx.lineCap = 'round';
-        ctx.globalAlpha = 1 - progress;
+        ctx.globalAlpha = (1 - progress) * 0.85;
         ctx.beginPath();
         ctx.moveTo(x1, y1);
         ctx.lineTo(x2, y2);
