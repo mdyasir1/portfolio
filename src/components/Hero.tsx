@@ -159,21 +159,21 @@ export default function Hero() {
           </Magnet>
         </div>
 
-        <div className="hero-stagger mx-auto mt-14 sm:mt-16 max-w-4xl border-t border-slate-200/70 pt-8 sm:pt-10">
-          <div className="grid grid-cols-2 gap-3 sm:gap-y-8 sm:gap-x-6 sm:grid-cols-4">
+        <div className="hero-stagger mx-auto mt-14 sm:mt-16 max-w-3xl border-t border-slate-200/70 pt-8 sm:pt-10">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-8">
             {heroMetrics.map((metric, idx) => {
-              const barColors = ['#E11D48', '#7C3AED', '#0EA5E9', '#10B981'];
+              const barColors = ['#E11D48', '#7C3AED', '#0EA5E9'];
               return (
                 <div
                   key={metric.label}
-                  className="text-center rounded-2xl border border-slate-200/80 bg-white/85 px-3 py-4 shadow-[0_6px_20px_-10px_rgba(15,23,42,0.08)] sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none"
+                  className="text-center rounded-2xl border border-slate-200/80 bg-white/85 px-2.5 py-3.5 shadow-[0_6px_20px_-10px_rgba(15,23,42,0.08)] sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none"
                 >
                   <span
-                    className="sm:hidden block mx-auto mb-2.5 h-1 w-7 rounded-full"
+                    className="sm:hidden block mx-auto mb-2 h-1 w-6 rounded-full"
                     style={{ backgroundColor: barColors[idx % barColors.length] }}
                   />
                   <p
-                    className="text-3xl sm:text-[2.5rem] font-extrabold tracking-tight text-slate-900"
+                    className="text-2xl sm:text-[2.6rem] font-extrabold tracking-tight text-slate-900"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
                     <CountUp
@@ -183,7 +183,7 @@ export default function Hero() {
                     />
                   </p>
                   <p
-                    className="mt-1.5 text-[10px] sm:text-[11px] font-medium tracking-[0.14em] uppercase text-slate-500"
+                    className="mt-1.5 text-[9.5px] sm:text-[11px] font-medium tracking-[0.12em] sm:tracking-[0.14em] uppercase text-slate-500 leading-snug"
                     style={{ fontFamily: 'var(--font-mono)' }}
                   >
                     {metric.label}

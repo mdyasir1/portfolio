@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { profile } from '@/data/portfolio';
 import { ArrowRightIcon, ArrowUpRightIcon } from './Icons';
 import Magnet from './reactbits/Magnet';
 import GooeyNav from './reactbits/GooeyNav';
+import { smoothScrollTo } from './SmoothScroll';
 
 const navLinks = [
   { label: 'Overview', href: '#overview' },
@@ -19,10 +20,12 @@ export default function Nav() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('#overview');
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const navLockUntilRef = useRef(0);
 
   useEffect(() => {
     const onScroll = () => {
       setIsScrolled(window.scrollY > 24);
+      if (performance.now() < navLockUntilRef.current) return;
 
       const offsets = navLinks.map((link) => {
         const el = document.querySelector(link.href);
@@ -40,8 +43,8 @@ export default function Nav() {
   const scrollTo = (href: string) => {
     setIsMobileOpen(false);
     setActiveSection(href);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    navLockUntilRef.current = performance.now() + 1150;
+    smoothScrollTo(href, { duration: 1.0 });
   };
 
   return (
@@ -56,7 +59,7 @@ export default function Nav() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8 py-4">
           {/* Clean Wordmark */}
           <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onClick={() => scrollTo('#overview')}
             className="group flex items-center gap-1.5 text-left cursor-pointer"
             aria-label="Scroll to top"
           >

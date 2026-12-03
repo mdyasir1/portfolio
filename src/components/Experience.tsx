@@ -11,6 +11,7 @@ import BlurText from './reactbits/BlurText';
 import GlareHover from './reactbits/GlareHover';
 import TiltedCard from './reactbits/TiltedCard';
 import { MagicBentoCard } from './reactbits/MagicBento';
+import { smoothScrollTo } from './SmoothScroll';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -186,7 +187,7 @@ export default function Experience() {
     setActiveStep(idx);
     const el = rowRefs.current[idx];
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      smoothScrollTo(el, { offset: -120, duration: 0.8 });
     }
   };
 

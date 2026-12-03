@@ -69,7 +69,6 @@ export const heroMetrics = [
   { value: 3.6, decimals: 1, suffix: '+', label: 'YEARS EXPERIENCE', color: '#E11D48' },
   { value: 7, decimals: 0, suffix: '+', label: 'PRODUCTION APPS', color: '#7C3AED' },
   { value: 5, decimals: 0, suffix: '', label: 'ENTERPRISE PORTALS', color: '#0EA5E9' },
-  { value: 20, decimals: 0, suffix: '%', label: 'REDUNDANCY REDUCED', color: '#10B981' },
 ];
 
 export const techMarquee = [
