@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { capabilityGroups } from '@/data/portfolio';
 import SplitText from './reactbits/SplitText';
 import BlurText from './reactbits/BlurText';
@@ -200,8 +200,8 @@ export default function Capabilities() {
           </BlurText>
         </div>
 
-        {/* Category Selector for BounceCards (Desktop & Tablet) */}
-        <div className="mb-4 hidden md:flex justify-center">
+        {/* Category Selector (Desktop BounceCards & Mobile Stack Switcher) */}
+        <div className="mb-5 md:mb-4 flex justify-center">
           <div className="flex flex-wrap items-center justify-center gap-1 rounded-2xl border border-slate-200/85 bg-white/95 p-1 shadow-xs">
             {bounceTabs.map((tab) => {
               const active = tab.id === activeTabId;
@@ -232,6 +232,40 @@ export default function Capabilities() {
               );
             })}
           </div>
+        </div>
+
+        {/* Mobile Animated Stack Switcher (Replaces overlapping BounceCards fan on mobile) */}
+        <div className="md:hidden mb-8">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTabId}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.22, ease: 'easeOut' }}
+              className="grid grid-cols-2 gap-2.5 rounded-3xl border border-slate-200/80 bg-white/90 p-3.5 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.08)]"
+            >
+              {currentTab.skills.map((skillName) => (
+                <div
+                  key={skillName}
+                  className="flex items-center gap-2.5 rounded-2xl border border-slate-200/75 px-3 py-2.5 shadow-2xs"
+                  style={{
+                    background: `linear-gradient(135deg, #ffffff 30%, ${currentTab.tint} 100%)`,
+                  }}
+                >
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-slate-200/70 bg-white">
+                    <SkillIcon name={skillName} className="w-4 h-4" />
+                  </div>
+                  <span
+                    className="text-[11.5px] font-semibold leading-tight text-slate-800 line-clamp-2"
+                    style={{ fontFamily: 'var(--font-display)' }}
+                  >
+                    {skillName}
+                  </span>
+                </div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         {/* React Bits BounceCards Fan (Desktop & Tablet) */}
@@ -268,7 +302,11 @@ export default function Capabilities() {
                 glowColor={glowRgbMap[group.accent] || '225, 29, 72'}
                 className="h-full"
               >
-                <GlareHover glareColor={group.accent} glareOpacity={0.09} className="h-full p-6 sm:p-7">
+                <GlareHover glareColor={group.accent} glareOpacity={0.09} className="h-full p-5 sm:p-7">
+                  <div
+                    className="md:hidden -mx-5 -mt-5 mb-4 h-1"
+                    style={{ backgroundColor: group.accent }}
+                  />
                   <div className="flex items-start justify-between gap-4 mb-5">
                     <div>
                       <span

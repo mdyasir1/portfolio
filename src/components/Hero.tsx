@@ -159,28 +159,38 @@ export default function Hero() {
           </Magnet>
         </div>
 
-        <div className="hero-stagger mx-auto mt-16 max-w-4xl border-t border-slate-200/70 pt-10">
-          <div className="grid grid-cols-2 gap-y-8 gap-x-6 sm:grid-cols-4">
-            {heroMetrics.map((metric) => (
-              <div key={metric.label} className="text-center">
-                <p
-                  className="text-3xl sm:text-[2.5rem] font-extrabold tracking-tight text-slate-900"
-                  style={{ fontFamily: 'var(--font-display)' }}
+        <div className="hero-stagger mx-auto mt-14 sm:mt-16 max-w-4xl border-t border-slate-200/70 pt-8 sm:pt-10">
+          <div className="grid grid-cols-2 gap-3 sm:gap-y-8 sm:gap-x-6 sm:grid-cols-4">
+            {heroMetrics.map((metric, idx) => {
+              const barColors = ['#E11D48', '#7C3AED', '#0EA5E9', '#10B981'];
+              return (
+                <div
+                  key={metric.label}
+                  className="text-center rounded-2xl border border-slate-200/80 bg-white/85 px-3 py-4 shadow-[0_6px_20px_-10px_rgba(15,23,42,0.08)] sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none"
                 >
-                  <CountUp
-                    to={metric.value}
-                    decimals={metric.decimals}
-                    suffix={metric.suffix}
+                  <span
+                    className="sm:hidden block mx-auto mb-2.5 h-1 w-7 rounded-full"
+                    style={{ backgroundColor: barColors[idx % barColors.length] }}
                   />
-                </p>
-                <p
-                  className="mt-1.5 text-[10px] sm:text-[11px] font-medium tracking-[0.14em] uppercase text-slate-500"
-                  style={{ fontFamily: 'var(--font-mono)' }}
-                >
-                  {metric.label}
-                </p>
-              </div>
-            ))}
+                  <p
+                    className="text-3xl sm:text-[2.5rem] font-extrabold tracking-tight text-slate-900"
+                    style={{ fontFamily: 'var(--font-display)' }}
+                  >
+                    <CountUp
+                      to={metric.value}
+                      decimals={metric.decimals}
+                      suffix={metric.suffix}
+                    />
+                  </p>
+                  <p
+                    className="mt-1.5 text-[10px] sm:text-[11px] font-medium tracking-[0.14em] uppercase text-slate-500"
+                    style={{ fontFamily: 'var(--font-mono)' }}
+                  >
+                    {metric.label}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

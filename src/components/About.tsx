@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import gsap from 'gsap';
+import { motion } from 'framer-motion';
 import { profile } from '@/data/portfolio';
 import SplitText from './reactbits/SplitText';
 import BlurText from './reactbits/BlurText';
@@ -37,7 +38,7 @@ export default function About() {
   }, []);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType !== 'mouse' || (typeof window !== 'undefined' && window.innerWidth < 768)) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
@@ -61,7 +62,14 @@ export default function About() {
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] items-center">
-          <div ref={visualRef} className="relative flex items-center justify-center py-6">
+          <motion.div
+            ref={visualRef}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="relative flex items-center justify-center py-6"
+          >
             <div
               onPointerMove={handlePointerMove}
               onPointerLeave={resetTilt}
@@ -120,7 +128,7 @@ export default function About() {
                 />
               </div>
             </div>
-          </div>
+          </motion.div>
 
           <div className="space-y-6">
             <div>

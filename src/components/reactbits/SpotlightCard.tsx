@@ -47,6 +47,15 @@ export default function SpotlightCard({
           background: `radial-gradient(480px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 65%)`,
         }}
       />
+      {dark && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none md:hidden absolute inset-0"
+          style={{
+            background: `radial-gradient(240px circle at 85% 0%, ${spotlightColor}, transparent 70%)`,
+          }}
+        />
+      )}
       <div className="relative z-10 h-full">{children}</div>
     </div>
   );

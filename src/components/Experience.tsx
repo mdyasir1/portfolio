@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { achievements, education, experiences } from '@/data/portfolio';
 import { ArrowRightIcon, CheckIcon, GraduationCapIcon, MapPinIcon } from './Icons';
 import SplitText from './reactbits/SplitText';
@@ -343,11 +343,14 @@ export default function Experience() {
             </div>
           </div>
 
-          <div className="space-y-5 md:space-y-14">
+          <div className="md:hidden pointer-events-none absolute left-3 top-4 bottom-4 w-0.5 rounded-full bg-gradient-to-b from-emerald-500 via-sky-500 via-violet-500 to-rose-500 opacity-35" />
+
+          <div className="space-y-4 md:space-y-14">
             {orderedExperiences.map((exp, idx) => {
               const isLeftCard = idx % 2 === 0;
               const isCurrent = idx === activeStep;
               const isFlipped = flippedId === exp.id;
+              const isMobileExpanded = activeStep === idx;
 
               return (
                 <div
@@ -355,8 +358,17 @@ export default function Experience() {
                   ref={(el) => {
                     rowRefs.current[idx] = el;
                   }}
-                  className="relative md:grid md:grid-cols-2 md:gap-16 items-center"
+                  className="relative pl-8 md:pl-0 md:grid md:grid-cols-2 md:gap-16 items-center"
                 >
+                  {/* Mobile Straight Rail Dot */}
+                  <span
+                    className="md:hidden absolute left-[7px] top-6 z-10 h-3 w-3 rounded-full border-2 border-white shadow-xs transition-transform duration-300"
+                    style={{
+                      backgroundColor: exp.accentColor,
+                      transform: isMobileExpanded ? 'scale(1.25)' : 'scale(1)',
+                    }}
+                  />
+
                   {/* Waypoint Node (Desktop Curved Timeline) */}
                   <div className="exp-node-dot hidden md:flex absolute top-1/2 -translate-y-1/2 z-20 items-center justify-center left-1/2 -translate-x-1/2">
                     <span
@@ -371,74 +383,110 @@ export default function Experience() {
                     </span>
                   </div>
 
-                  {/* Mobile Clean Card (No arrows animation / no TiltedCard flip) */}
-                  <div className="md:hidden relative overflow-hidden rounded-3xl border border-slate-200/85 bg-white p-5 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.08)]">
+                  {/* Mobile Clean Rail Accordion Card (No arrows / no 3D flip) */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.35 }}
+                    className="md:hidden relative overflow-hidden rounded-3xl border border-slate-200/85 bg-white shadow-[0_8px_24px_-12px_rgba(15,23,42,0.08)]"
+                  >
                     <div
-                      className="absolute top-0 left-0 right-0 h-1.5"
+                      className="h-1 w-full"
                       style={{ backgroundColor: exp.accentColor }}
                     />
-                    <div className="flex items-center justify-between gap-2 pt-0.5 mb-2.5">
-                      <span
-                        className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
-                        style={{
-                          fontFamily: 'var(--font-mono)',
-                          backgroundColor: `${exp.accentColor}14`,
-                          color: exp.accentColor,
-                        }}
-                      >
-                        0{idx + 1} · {exp.type}
-                      </span>
-                      <span
-                        className="text-[11px] font-medium text-slate-500"
-                        style={{ fontFamily: 'var(--font-mono)' }}
-                      >
-                        {exp.period}
-                      </span>
-                    </div>
-
-                    <h3
-                      className="text-lg font-semibold tracking-tight text-slate-900"
-                      style={{ fontFamily: 'var(--font-display)' }}
+                    <button
+                      type="button"
+                      onClick={() => setActiveStep(isMobileExpanded ? -1 : idx)}
+                      className="w-full p-4 text-left cursor-pointer"
                     >
-                      {exp.role}
-                    </h3>
-                    <p className="mt-0.5 text-sm font-semibold" style={{ color: exp.accentColor }}>
-                      {exp.company}
-                    </p>
-                    <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                      <MapPinIcon className="w-3.5 h-3.5 text-slate-400" />
-                      {exp.location}
-                    </p>
-
-                    <p className="mt-3 text-xs leading-relaxed text-slate-600">{exp.summary}</p>
-
-                    <ul className="mt-2.5 space-y-1.5">
-                      {exp.highlights.slice(0, 3).map((bullet) => (
-                        <li
-                          key={bullet}
-                          className="flex items-start gap-2 text-xs text-slate-600 leading-snug"
-                        >
-                          <span
-                            className="mt-1.5 h-1 w-1 shrink-0 rounded-full"
-                            style={{ backgroundColor: exp.accentColor }}
-                          />
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-3.5 flex flex-wrap gap-1.5 border-t border-slate-100 pt-3">
-                      {exp.stack.slice(0, 5).map((tech) => (
+                      <div className="flex items-center justify-between gap-2 mb-2">
                         <span
-                          key={tech}
-                          className="rounded-lg border border-slate-200/80 bg-slate-50 px-2 py-0.5 text-[10px] font-medium text-slate-700"
+                          className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
+                          style={{
+                            fontFamily: 'var(--font-mono)',
+                            backgroundColor: `${exp.accentColor}14`,
+                            color: exp.accentColor,
+                          }}
+                        >
+                          0{idx + 1} · {exp.type}
+                        </span>
+                        <span
+                          className="text-[11px] font-medium text-slate-500"
                           style={{ fontFamily: 'var(--font-mono)' }}
                         >
-                          {tech}
+                          {exp.period}
                         </span>
-                      ))}
-                    </div>
-                  </div>
+                      </div>
+
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <h3
+                            className="text-[17px] font-semibold tracking-tight text-slate-900"
+                            style={{ fontFamily: 'var(--font-display)' }}
+                          >
+                            {exp.role}
+                          </h3>
+                          <p className="mt-0.5 text-sm font-semibold" style={{ color: exp.accentColor }}>
+                            {exp.company}
+                          </p>
+                          <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                            <MapPinIcon className="w-3.5 h-3.5 text-slate-400" />
+                            {exp.location}
+                          </p>
+                        </div>
+                        <span
+                          className={`mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-500 transition-transform duration-200 ${
+                            isMobileExpanded ? 'rotate-90 text-slate-900' : ''
+                          }`}
+                        >
+                          <ArrowRightIcon className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isMobileExpanded && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.25, ease: 'easeOut' }}
+                          className="overflow-hidden"
+                        >
+                          <div className="border-t border-slate-100 px-4 pb-4 pt-3">
+                            <p className="text-xs leading-relaxed text-slate-600">{exp.summary}</p>
+                            <ul className="mt-2.5 space-y-1.5">
+                              {exp.highlights.slice(0, 3).map((bullet) => (
+                                <li
+                                  key={bullet}
+                                  className="flex items-start gap-2 text-xs text-slate-600 leading-snug"
+                                >
+                                  <span
+                                    className="mt-1.5 h-1 w-1 shrink-0 rounded-full"
+                                    style={{ backgroundColor: exp.accentColor }}
+                                  />
+                                  <span>{bullet}</span>
+                                </li>
+                              ))}
+                            </ul>
+
+                            <div className="mt-3 flex flex-wrap gap-1.5 pt-2.5 border-t border-slate-100">
+                              {exp.stack.slice(0, 5).map((tech) => (
+                                <span
+                                  key={tech}
+                                  className="rounded-lg border border-slate-200/80 bg-slate-50 px-2 py-0.5 text-[10px] font-medium text-slate-700"
+                                  style={{ fontFamily: 'var(--font-mono)' }}
+                                >
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
 
                   {/* Desktop TiltedCard Flipping Column */}
                   <div
