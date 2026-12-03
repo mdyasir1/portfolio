@@ -1,73 +1,77 @@
-# M Yasir Arafath — Portfolio
+# M Yasir Arafath Portfolio
 
-This is my personal portfolio site. I built it to showcase the work I've done over the past couple of years — the projects, the people I've worked with, and the kind of code I like to write.
+Personal software engineering portfolio showcasing production web applications, frontend architecture, UI animation work, API tooling, and contact workflows at [mdyasir.me](https://mdyasir.me).
 
-I went with a dark theme and gold accents because that's what felt right. Everything is built from scratch using Next.js, TypeScript, and Tailwind CSS.
+Built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, GSAP, Framer Motion, and Lenis. The page opens in a clean light theme with crimson, violet, sky, and emerald accents, then transitions into a dark slate palette as you scroll down into Contact and the footer.
 
-## What's in here
+## Sections Overview
 
-- **Hero** — my name, a quick intro, and a scrolling tech marquee
-- **About** — a bit about me, my background, and some numbers
-- **Skills** — grouped cards showing the tools I work with daily
-- **Experience** — a timeline of where I've worked and what I did
-- **Projects** — real company projects and a couple of personal ones, each with expandable details
-- **Contact** — a working form that sends me an email, plus links to LinkedIn, GitHub, and my inbox
+- **Navigation (`Nav.tsx`)**: Desktop WebGL2 metaball pill navigation (`GooeyNav`) synced to active scroll sections, paired with a mobile slide drawer.
+- **Hero (`Hero.tsx`)**: Stroke-drawn headline (`StrokeText`), shimmer text on my name (`ShinyText`), resume and project actions, and animated metrics (`CountUp`).
+- **Selected Work (`Projects.tsx`)**: Sticky desktop scroll runway stepping through a 3D spring card stack (`CardSwap`) from project 1 to 7, plus a swipeable card carousel on mobile.
+- **Work Experience (`Experience.tsx`)**: Ascending career timeline with a winding S-curve, moving indicator arrow, and 3D flip cards (`TiltedCard`) on desktop, paired with a compact tap-to-expand vertical rail on mobile.
+- **Skills & Tools (`Capabilities.tsx`)**: Interactive stack switcher (`BounceCards` on desktop, animated icon grid on mobile) and a 4-pillar capability matrix covering Frontend Core, UI Systems, SEO/AEO/i18n, and Backend/Dev Tools.
+- **About (`About.tsx`)**: Layered glass portrait frame with subtle desktop tilt and background overview from RGUKT Nuzvid (2024) through Trangla Innovations, KERO, and Valueleaf Ltd.
+- **Contact & Footer (`BottomDarkSection.tsx`, `Contact.tsx`, `Footer.tsx`)**: Scroll-driven light-to-dark background shift wrapping a Nodemailer contact form, quick copy contact channels, and an interactive particle name banner (`ParticleText`).
 
-## Running it locally
+## Running Locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-That's it. The site will be up at `http://localhost:3000`.
+Open `http://localhost:3000` in your browser.
 
-## Building for production
+## Environment Variables
+
+Create a `.env.local` file in the project root to enable email delivery on `/api/contact`:
+
+```env
+EMAIL_USER=your_gmail_address
+EMAIL_APP_PASSWORD=your_gmail_app_password
+```
+
+## Production Build
 
 ```bash
-npm run build
+npm run lint
+npx tsc --noEmit
+npx next build --webpack
 ```
 
-## Deployment
+> Note: On Windows setups with pnpm/npm junction points under `.next/node_modules`, building with `--webpack` avoids Turbopack Windows symlink issues.
 
-I deployed this on Vercel. It works out of the box with any Next.js-compatible host.
+## Project Structure
 
-## A note on the contact form
-
-The form uses Nodemailer under the hood. To get it working, you'll need to set up environment variables for your email provider. I use Gmail with an app password — works fine.
-
-## Tech I used
-
-- Next.js 16 (App Router, Turbopack)
-- TypeScript
-- Tailwind CSS v4
-- Framer Motion for animations
-- Lenis for smooth scrolling
-- GSAP for scroll-triggered effects
-- Three.js for the 3D wireframe in the hero
-- Nodemailer for the contact form
-
-## Project structure
-
-```
+```text
 src/
-├── app/
-│   ├── api/contact/     # Contact form API
-│   ├── globals.css      # Styles, animations, variables
-│   ├── layout.tsx       # Fonts, metadata
-│   └── page.tsx         # Puts all sections together
-├── components/
-│   ├── Hero.tsx
-│   ├── About.tsx
-│   ├── Skills.tsx
-│   ├── Experience.tsx
-│   ├── Projects.tsx
-│   ├── Contact.tsx
-│   ├── Nav.tsx
-│   ├── Footer.tsx
-│   └── ...supporting components
+  app/
+    api/contact/route.ts    # Nodemailer contact endpoint
+    globals.css             # Tailwind v4 theme variables and styles
+    layout.tsx              # Fonts, SEO metadata, JSON-LD schema
+    not-found.tsx           # Custom 404 page with FuzzyText
+    page.tsx                # Section composition
+  components/
+    reactbits/              # Interactive UI components (GooeyNav, CardSwap, TiltedCard, ParticleText, etc.)
+    About.tsx
+    BottomDarkSection.tsx
+    Capabilities.tsx
+    Contact.tsx
+    Experience.tsx
+    Footer.tsx
+    Hero.tsx
+    Nav.tsx
+    Projects.tsx
+    SkillIcons.tsx
+    SmoothScroll.tsx
+  data/
+    portfolio.ts            # Experience, projects, skills, and profile data
+public/
+  llms.txt                  # AI crawler summary
+  robots.txt
+  sitemap.xml
+  image-sitemap.xml
 ```
 
----
-
-Built by M Yasir Arafath.
+Built by M Yasir Arafath ([mdyasir.me](https://mdyasir.me)).

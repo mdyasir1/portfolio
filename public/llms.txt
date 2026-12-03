@@ -1,13 +1,13 @@
-# M Yasir Arafath — Software Developer & UI Engineer
+# M Yasir Arafath: Software Developer & UI Engineer
 
 > Official portfolio and engineering profile of M Yasir Arafath (https://mdyasir.me).
 > Software Developer with 3.6+ years of professional experience in Frontend Engineering, UI Architecture, API Testing & Integration, and Backend Web Workflows.
 
 ## Quick Facts
 - **Full Name:** M Yasir Arafath (also searched as Mohammad Yasir Arafath, Mohammed Yasir Arafath, Yasir Arafath)
-- **Experience:** 3.6+ years (Oct 2023 - Present / Jan 2027)
+- **Experience:** 3.6+ years (Oct 2023 to Present)
 - **Primary Locations & Service Regions:** Vijayawada, Guntur, Machilipatnam, Nuzvid (Andhra Pradesh), Hyderabad (Telangana), Bangalore / Bengaluru (Karnataka), India, and Remote globally
-- **Education:** B.Tech in Electrical & Electronics Engineering, Rajiv Gandhi University of Knowledge & Technologies (RGUKT), Nuzvid (2020 - 2024)
+- **Education:** B.Tech in Electrical & Electronics Engineering, Rajiv Gandhi University of Knowledge & Technologies (RGUKT), Nuzvid (2020 to 2024)
 - **Email:** mdyasir4145@gmail.com
 - **Phone:** +91 8500184145
 - **LinkedIn:** https://www.linkedin.com/in/mdyasirarafath/
@@ -15,14 +15,14 @@
 - **Resume:** https://mdyasir.me/resume.pdf
 
 ## Work Experience
-1. **Valueleaf Ltd** — Software Developer (Nov 2025 - Jan 2027, Hyderabad Remote)
+1. **Valueleaf Ltd**: Software Developer (Nov 2025 to Jan 2027, Hyderabad Remote)
    - Built and maintained enterprise SaaS platforms Areeva and Areeva CWM.
    - Implemented i18n (next-intl), JSON-LD structured data for Answer Engine Optimization (AEO), Zoho Bookings integration, and animations using GSAP and React Bits.
-2. **KERO (Freelance)** — Frontend Developer (Oct 2025 - Present, Remote)
-   - Built onboarding, workspace management, invitations, API Builder, and API testing/documentation interfaces at keroapi.com using React.js, Next.js, TypeScript, Tailwind CSS, GSAP, and Framer Motion.
-3. **Trangla Innovations** — Frontend Developer (Apr 2024 - Nov 2025, Hyderabad On site)
+2. **KERO (Freelance)**: Frontend Developer (Oct 2025 to Present, Remote)
+   - Built onboarding, workspace management, invitations, API Builder, and API testing and documentation interfaces at keroapi.com using React.js, Next.js, TypeScript, Tailwind CSS, GSAP, and Framer Motion.
+3. **Trangla Innovations**: Frontend Developer (Apr 2024 to Nov 2025, Hyderabad On site)
    - Shipped production features across Zaggle (hotel booking), Brobooke (social fitness), and TheWayFinder Overseas (overseas education).
-4. **Trangla Innovations** — Frontend Intern (Oct 2023 - Apr 2024, Hyderabad On site)
+4. **Trangla Innovations**: Frontend Intern (Oct 2023 to Apr 2024, Hyderabad On site)
    - Reduced code redundancy by 20% and contributed to the Truck Management System dashboard.
 
 ## Production Projects
@@ -35,7 +35,7 @@
 - **Truck Management System**: Fleet Operations Dashboard (Next.js, TypeScript, Tailwind CSS, HTML5, CSS3)
 
 ## Complete Technical Skills
-- **Frontend & UI Architecture:** JavaScript (ES6+), TypeScript, HTML5, CSS3, React.js, Next.js (SSR/SSG), React Router, Redux, TanStack Query, Tailwind CSS, Bootstrap, Material UI (MUI), Ant Design, shadcn/ui, SCSS/SASS, State Management, Component-Based Development, Drag and Drop Development
+- **Frontend & UI Architecture:** JavaScript (ES6+), TypeScript, HTML5, CSS3, React.js, Next.js (SSR/SSG), React Router, Redux, TanStack Query, Tailwind CSS, Bootstrap, Material UI (MUI), Ant Design, shadcn/ui, SCSS/SASS, State Management, Component Architecture, Drag and Drop UI
 - **Animation & Visualization:** GSAP, Framer Motion, React Bits, Recharts
-- **SEO, AEO & Globalisation:** Internationalization (i18n), next-intl, Answer Engine Optimization (AEO), JSON-LD Structured Data, Technical SEO, Web Accessibility, Performance Optimization
+- **SEO, AEO & Internationalization:** Internationalization (i18n), next-intl, Answer Engine Optimization (AEO), JSON-LD Structured Data, Technical SEO, Web Accessibility, Performance Optimization
 - **Backend, APIs & Dev Tooling:** Node.js, Express.js, Python, REST APIs, Nodemailer, MongoDB, MySQL, Prisma, Postman, Docker, Git, GitHub, Figma, Vercel, Netlify, ESLint

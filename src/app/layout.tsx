@@ -110,7 +110,7 @@ export const metadata: Metadata = {
         url: '/yasir.png',
         width: 800,
         height: 800,
-        alt: 'M Yasir Arafath - Software Developer',
+        alt: 'M Yasir Arafath, Software Developer',
       },
     ],
     siteName: 'M Yasir Arafath Portfolio',
@@ -240,7 +240,7 @@ export default function RootLayout({
                 image: {
                   '@type': 'ImageObject',
                   url: 'https://mdyasir.me/yasir.png',
-                  caption: 'M Yasir Arafath - Software Developer',
+                  caption: 'M Yasir Arafath, Software Developer',
                 },
                 sameAs: [
                   'https://www.linkedin.com/in/mdyasirarafath/',
@@ -335,7 +335,7 @@ export default function RootLayout({
                       url: 'https://areeva.ai',
                       creator: { '@id': 'https://mdyasir.me/#person' },
                       description:
-                        'AI-powered recruitment and interview platform built with React.js, Tailwind CSS, Ant Design, REST APIs, Node.js, JSON-LD (AEO), and Zoho Bookings.',
+                        'AI recruitment and interview platform built with React.js, Tailwind CSS, Ant Design, REST APIs, Node.js, JSON-LD (AEO), and Zoho Bookings.',
                     },
                   },
                   {

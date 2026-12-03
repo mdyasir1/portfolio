@@ -104,7 +104,7 @@ export default function About() {
               >
                 <Image
                   src="/yasir.png"
-                  alt="M Yasir Arafath - Software Developer and Frontend Engineer in Vijayawada and Hyderabad"
+                  alt="M Yasir Arafath, Software Developer and Frontend Engineer in Vijayawada and Hyderabad"
                   fill
                   sizes="(max-width: 640px) 240px, 272px"
                   className="object-cover object-top"

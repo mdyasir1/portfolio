@@ -183,7 +183,7 @@ export const projects: ProjectItem[] = [
     accentTo: '#FB7185',
     badgeColor: '#FFF1F2',
     summary:
-      'AI-powered recruitment and interview platform covering job workflows, candidate screening, interactive dashboards, structured data, and meeting scheduling.',
+      'AI recruitment and interview platform covering job workflows, candidate screening, interactive dashboards, structured data, and meeting scheduling.',
     highlights: [
       'Built and maintained recruitment and interview UI workflows integrated with REST APIs.',
       'Implemented JSON-LD structured data to support Answer Engine Optimization (AEO).',
@@ -288,7 +288,7 @@ export const projects: ProjectItem[] = [
     accentTo: '#E11D48',
     badgeColor: '#FDF2F8',
     summary:
-      'User-facing hotel booking platform featuring search, multi-criteria filtering, reservation flows, and confirmation screens.',
+      'Hotel booking platform featuring search, multi-criteria filtering, reservation flows, and confirmation screens.',
     highlights: [
       'Implemented hotel search, filtering logic, booking flows, and confirmation views from Figma specs.',
       'Managed API fetching and caching with React Query for responsive search updates.',
