@@ -8,6 +8,7 @@ import HeroAmbientSVG from './HeroAmbientSVG';
 import CountUp from './reactbits/CountUp';
 import Magnet from './reactbits/Magnet';
 import BlurText from './reactbits/BlurText';
+import StrokeText from './reactbits/StrokeText';
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -78,11 +79,29 @@ export default function Hero() {
           className="mx-auto max-w-4xl text-[2.5rem] sm:text-6xl lg:text-[4.4rem] font-light tracking-[-0.035em] leading-[1.08] text-slate-900"
           style={{ fontFamily: 'var(--font-display)' }}
         >
-          <span className="block overflow-hidden pb-1">
-            <span className="hero-line-reveal block will-change-transform">
-              Building Scalable Web Apps
-            </span>
-          </span>
+          <StrokeText
+            text="Building Scalable Web Apps"
+            strokeColor="#9333EA"
+            fillColor="#0f172a"
+            strokeStyle="solid"
+            strokeWidth={1.35}
+            dashLength={10}
+            drawDuration={1.3}
+            fillDelay={0.1}
+            stagger={0.035}
+            ease="power2.out"
+            trigger="mount"
+            fillMode="wipe"
+            wipeFrom="left"
+            fontSize={70}
+            fontWeight={300}
+            letterSpacing={-2.4}
+            marching={false}
+            hoverRedraw
+            shadow={false}
+            fontFamily="inherit"
+            reverse={false}
+          />
           <span className="block overflow-hidden pb-1">
             <span className="hero-line-reveal block font-normal gradient-headline mt-1 will-change-transform">
               &amp; Modern UI Systems.
