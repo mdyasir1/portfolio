@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { profile } from '@/data/portfolio';
 import { ArrowRightIcon, ArrowUpRightIcon } from './Icons';
 import Magnet from './reactbits/Magnet';
+import GooeyNav from './reactbits/GooeyNav';
 
 const navLinks = [
   { label: 'Overview', href: '#overview' },
@@ -68,37 +69,29 @@ export default function Nav() {
             <span className="h-2 w-2 rounded-full bg-gradient-to-r from-rose-600 to-violet-600 transition-transform duration-300 group-hover:scale-125" />
           </button>
 
-          {/* Center Pill Navigation (Desktop) */}
-          <nav
-            aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-1 rounded-full border border-slate-200/80 bg-white/85 p-1 shadow-[0_2px_12px_rgba(15,23,42,0.04)] backdrop-blur-md"
-          >
-            {navLinks.map((link) => {
-              const active = activeSection === link.href;
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollTo(link.href);
-                  }}
-                  className={`relative rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
-                    active ? 'text-slate-900' : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-slate-100/90 border border-slate-200/70"
-                    />
-                  )}
-                  <span className="relative z-10">{link.label}</span>
-                </a>
-              );
-            })}
-          </nav>
+          {/* Center WebGL Gooey Pill Navigation (Desktop) */}
+          <div className="hidden lg:flex">
+            <GooeyNav
+              items={navLinks}
+              activeIndex={Math.max(0, navLinks.findIndex((link) => link.href === activeSection))}
+              theme="light"
+              size="sm"
+              frame
+              color="#0f172a"
+              activeTextColor="#ffffff"
+              colors={['#E11D48', '#7C3AED', '#0EA5E9', '#10B981']}
+              particleCount={14}
+              spread={52}
+              animationTime={550}
+              timeVariance={260}
+              gooeyness={0.5}
+              wobble={0.5}
+              hoverEffect
+              onChange={(_, item) => {
+                if (item.href) scrollTo(item.href);
+              }}
+            />
+          </div>
 
           {/* Right Actions */}
           <div className="hidden md:flex items-center gap-2.5">

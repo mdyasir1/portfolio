@@ -10,7 +10,7 @@ import BottomDarkSection from '@/components/BottomDarkSection';
 
 export default function Home() {
   return (
-    <main className="min-h-full bg-[#f8f9fc] text-[#0f172a] overflow-x-hidden">
+    <main className="min-h-full bg-[#f8f9fc] text-[#0f172a] overflow-x-clip">
       <Nav />
       <Hero />
       <Projects />

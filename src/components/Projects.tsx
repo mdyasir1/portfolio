@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { projects } from '@/data/portfolio';
 import { ArrowRightIcon, ArrowUpRightIcon, LayersIcon } from './Icons';
 import SplitText from './reactbits/SplitText';
@@ -10,21 +10,46 @@ import CardSwap, { Card, type CardSwapHandle } from './reactbits/CardSwap';
 
 export default function Projects() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isListHovered, setIsListHovered] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const swapRef = useRef<CardSwapHandle>(null);
+  const activeIdxRef = useRef(0);
 
   const selectProject = (idx: number) => {
+    activeIdxRef.current = idx;
     setActiveIndex(idx);
     swapRef.current?.goTo(idx);
   };
 
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end end'],
+  });
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) return;
+    const nextIdx = Math.min(
+      projects.length - 1,
+      Math.max(0, Math.floor(latest * projects.length))
+    );
+    if (nextIdx !== activeIdxRef.current) {
+      activeIdxRef.current = nextIdx;
+      setActiveIndex(nextIdx);
+      swapRef.current?.goTo(nextIdx);
+    }
+  });
+
   return (
-    <section id="projects" className="relative py-20 sm:py-24 overflow-hidden">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+    <section
+      id="projects"
+      ref={sectionRef}
+      className="relative py-16 md:py-0 md:h-[240vh] overflow-x-clip"
+    >
+      <div className="md:sticky md:top-0 md:h-screen md:flex md:flex-col md:justify-center md:pt-16 md:pb-8 md:overflow-hidden">
+        <div className="mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8">
         {/* Clean Header (No Tabs, No Grid Toggle) */}
-        <div className="mb-10 sm:mb-12">
+        <div className="mb-7 sm:mb-8">
           <div
-            className="inline-flex items-center gap-2 rounded-full border border-rose-200/80 bg-rose-50/80 px-3.5 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-rose-600 mb-4"
+            className="inline-flex items-center gap-2 rounded-full border border-rose-200/80 bg-rose-50/80 px-3.5 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-rose-600 mb-3"
             style={{ fontFamily: 'var(--font-mono)' }}
           >
             <LayersIcon className="w-3.5 h-3.5" />
@@ -32,22 +57,18 @@ export default function Projects() {
           </div>
           <SplitText
             text="Production Projects & Platforms"
-            className="text-3xl sm:text-4xl lg:text-[2.75rem] font-light tracking-[-0.03em] text-slate-900 leading-tight"
+            className="text-3xl sm:text-4xl lg:text-[2.5rem] font-light tracking-[-0.03em] text-slate-900 leading-tight"
             as="h2"
           />
-          <BlurText delay={0.08} className="mt-3 max-w-2xl text-sm sm:text-base text-slate-600 leading-relaxed">
+          <BlurText delay={0.08} className="mt-2 max-w-2xl text-sm sm:text-[15px] text-slate-600 leading-relaxed">
             Enterprise SaaS products, multi-portal systems, freelance developer tools, and client web platforms built across 3.6+ years of professional work.
           </BlurText>
         </div>
 
         {/* Card Stack Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-[0.86fr_1.14fr] gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[0.86fr_1.14fr] gap-8 lg:gap-10 items-center">
           {/* Left Interactive Project List (Hover or Click selects card) */}
-          <div
-            className="space-y-2"
-            onMouseEnter={() => setIsListHovered(true)}
-            onMouseLeave={() => setIsListHovered(false)}
-          >
+          <div className="space-y-1.5">
             {projects.map((project, idx) => {
               const isSelected = idx === activeIndex;
               return (
@@ -57,7 +78,7 @@ export default function Projects() {
                   onMouseEnter={() => selectProject(idx)}
                   onFocus={() => selectProject(idx)}
                   onClick={() => selectProject(idx)}
-                  className={`group relative w-full text-left rounded-2xl px-4 py-3.5 transition-all duration-200 cursor-pointer border ${
+                  className={`group relative w-full text-left rounded-2xl px-4 py-2.5 md:py-2.5 transition-all duration-200 cursor-pointer border ${
                     isSelected
                       ? 'border-slate-200/90 bg-white shadow-[0_10px_30px_-10px_rgba(15,23,42,0.08)]'
                       : 'border-transparent hover:border-slate-200/60 hover:bg-white/60'
@@ -166,28 +187,17 @@ export default function Projects() {
                 </button>
               );
             })}
-
-            <div className="pt-3 pl-2">
-              <span
-                className="text-xs text-slate-400"
-                style={{ fontFamily: 'var(--font-mono)' }}
-              >
-                0{activeIndex + 1} / 0{projects.length} ·{' '}
-                <span className="hidden md:inline">Hover, click, or drag cards</span>
-                <span className="md:hidden">Tap any project to expand details</span>
-              </span>
-            </div>
           </div>
 
           {/* Right: React Bits Spring-Physics CardSwap Stack (Hidden on Mobile) */}
-          <div className="hidden md:flex items-center justify-center min-h-[420px]">
+          <div className="hidden md:flex items-center justify-center min-h-[340px] lg:min-h-[370px]">
             <CardSwap
               ref={swapRef}
-              width={480}
-              height={345}
-              cardDistance={38}
-              verticalDistance={38}
-              depth={70}
+              width={460}
+              height={335}
+              cardDistance={34}
+              verticalDistance={32}
+              depth={65}
               skewAmount={4}
               visibleCards={4}
               cardRadius={20}
@@ -198,10 +208,13 @@ export default function Projects() {
               hoverSpread={0.12}
               dim={0.32}
               theme="light"
-              autoplay={!isListHovered}
+              autoplay={false}
               pauseOnHover
               draggable
-              onChange={(idx) => setActiveIndex(idx)}
+              onChange={(idx) => {
+                activeIdxRef.current = idx;
+                setActiveIndex(idx);
+              }}
             >
               {projects.map((project) => (
                 <Card key={project.id} className="flex flex-col">
@@ -211,7 +224,7 @@ export default function Projects() {
                       background: `linear-gradient(90deg, ${project.accentFrom}, ${project.accentTo})`,
                     }}
                   />
-                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between overflow-hidden">
+                  <div className="p-5 flex-1 flex flex-col justify-between overflow-hidden">
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2.5">
                         <div className="flex items-center gap-2">
@@ -292,6 +305,7 @@ export default function Projects() {
               ))}
             </CardSwap>
           </div>
+        </div>
         </div>
       </div>
     </section>

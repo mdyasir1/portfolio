@@ -4,7 +4,6 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { heroMetrics, profile /* , techMarquee */ } from '@/data/portfolio';
 import { ArrowRightIcon, DownloadIcon } from './Icons';
-import HeroAmbientSVG from './HeroAmbientSVG';
 import CountUp from './reactbits/CountUp';
 import Magnet from './reactbits/Magnet';
 import BlurText from './reactbits/BlurText';
@@ -71,9 +70,6 @@ export default function Hero() {
           background: 'radial-gradient(circle, rgba(124, 58, 237, 0.13) 0%, rgba(14, 165, 233, 0.08) 60%, transparent 100%)',
         }}
       />
-
-      {/* Perimeter GSAP Moving SVG */}
-      <HeroAmbientSVG />
 
       <div className="relative z-10 mx-auto max-w-5xl px-5 sm:px-6 lg:px-8 text-center">
         <h1
